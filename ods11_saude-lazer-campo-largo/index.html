@@ -44,6 +44,7 @@
 <main class="scrolly">
   <div class="map-wrap">
     <div id="map" role="img" aria-label="Mapa interativo da área urbana de Campo Largo"></div>
+    <div class="north" title="Norte para cima" aria-hidden="true"><i></i>N</div>
     <div class="hud off"><span id="hud-chap"></span><b id="hud-step"></b></div>
     <div class="legend" id="legend" aria-live="polite"></div>
     <div class="tip" id="tip" hidden></div>
@@ -84,7 +85,7 @@
       <p>Uma <b>Calculadora de campo</b> cria a coluna <code>dens = "pop" / "AREA_KM2"</code>, e a simbologia <b>Graduado</b> usa classes por quantis aproximados.</p>
       <div class="tools"><span>Calculadora de campo</span><span>Simbologia: Graduado</span></div>
       <p>Aqui o mapa fica em 3D: <b>a altura de cada setor cresce com a densidade</b>. A média é de <b>1.224 hab./km²</b>, mas o setor mais denso chega a <b>45.256</b>.</p>
-      <p class="note">Arraste o mapa com o botão direito para girar.</p>
+      <p class="note">O mapa fica sempre com o norte para cima, para a leitura focar nos dados.</p>
     </section>
     <section class="step result" data-step="dens-ok" data-chap="1">
       <p class="tag">Resultado</p>
@@ -106,7 +107,7 @@
     </section>
     <section class="step scrub" data-step="bufsaude" data-chap="2">
       <h3>Buffer: role para aumentar o raio</h3>
-      <p>O buffer desenha a área a até uma certa distância de cada unidade. Role devagar e veja o raio crescer, com os setores cobertos ficando verdes.</p>
+      <p>O buffer desenha a área a até uma certa distância de cada unidade. Role devagar e veja o raio crescer, com os setores cobertos ficando azuis.</p>
       <div class="live"><div><b data-live="r">0 m</b><span>raio</span></div><div><b data-live="p">0%</b><span>da população coberta</span></div></div>
       <div class="tools"><span>Buffer (500, 1.000 e 2.000 m · dissolver)</span></div>
     </section>
@@ -118,7 +119,7 @@
     </section>
     <section class="step scrub" data-step="clsaude" data-chap="2">
       <h3>Classes e população</h3>
-      <p>Uma expressão <code>CASE WHEN "d_saude" &lt;= 500 …</code> põe cada setor numa faixa. No mapa, <b>a altura é a população do setor</b>: colunas altas e vermelhas são muita gente longe.</p>
+      <p>Uma expressão <code>CASE WHEN "d_saude" &lt;= 500 …</code> põe cada setor numa faixa. No mapa, <b>a altura é a população do setor</b>: colunas altas e laranja são muita gente longe.</p>
       <div class="bars" data-key="saude"></div>
       <p><b>56,0%</b> mora a até 1 km de uma unidade, e <b>5,1%</b> está a mais de 2 km.</p>
     </section>
@@ -148,7 +149,7 @@
     <section class="step scrub" data-step="cllazer" data-chap="3">
       <h3>Classes e população</h3>
       <div class="bars" data-key="lazer"></div>
-      <p>Só <b>21,8%</b> mora a até 800 m de um equipamento de lazer, e <b>51,0%</b> está a mais de 1,6 km. As colunas vermelhas dominam a cidade.</p>
+      <p>Só <b>21,8%</b> mora a até 800 m de um equipamento de lazer, e <b>51,0%</b> está a mais de 1,6 km. As colunas laranja dominam a cidade.</p>
       <p class="note">Parte desse vazio pode ser falta de mapeamento no OSM, e não falta de praça.</p>
     </section>
     <section class="step result" data-step="lazer-ok" data-chap="3">
@@ -175,7 +176,7 @@
     <div class="meter"><i id="lab-bar"></i></div>
     <label class="check"><input type="checkbox" id="lab-3d" checked> Mostrar população em 3D</label>
   </div>
-  <div class="lab-map"><div id="labmap" aria-label="Mapa interativo de cobertura por raio"></div><div class="tip" id="labtip" hidden></div></div>
+  <div class="lab-map"><div id="labmap" aria-label="Mapa interativo de cobertura por raio"></div><div class="north lab" title="Norte para cima" aria-hidden="true"><i></i>N</div><div class="tip" id="labtip" hidden></div></div>
 </section>
 
 <section class="gallery" id="mapas">

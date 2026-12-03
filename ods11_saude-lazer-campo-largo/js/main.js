@@ -3,9 +3,10 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const C = {
-  ink: '#13242e', paper: '#fbfbf2', mag: '#d6127e', green: '#1f8a5b', brown: '#a8551b', grey: '#d9d5c4', off: '#e7e2cf',
-  dens: ['#f6ecd9', '#e9c99a', '#d89a5c', '#b8642a', '#7a3510'],
-  acc: ['#1f8a5b', '#9fd09a', '#f2b366', '#d6453a']
+  ink: '#13242e', paper: '#fbfbf2', mag: '#d6127e', laz: '#13242e', brown: '#a8551b', grey: '#c3cacf', off: '#e9ecee', near: '#9ecae1',
+  /* paletas seguras para daltonismo (ColorBrewer): sem o par verde/vermelho */
+  dens: ['#fff7bc', '#fec44f', '#fe9929', '#d95f0e', '#993404'],
+  acc: ['#08519c', '#6baed6', '#fdae6b', '#e6550d']
 };
 const DENS_LB = ['até 1.000', '1.000 – 2.000', '2.000 – 3.500', '3.500 – 6.000', 'acima de 6.000'];
 const CL_S = ['0-500 m', '500-1000 m', '1000-2000 m', '>2000 m'];
@@ -91,7 +92,7 @@ Promise.all(['aoi.geojson', 'vias.geojson', 'setores.geojson', 'excluidos.geojso
     L('dens-fill', 'fill', 'set', { 'fill-color': densColor, 'fill-opacity': 0 });
     L('cls-fill', 'fill', 'set', { 'fill-color': clsColor('c_health', CL_S), 'fill-opacity': 0 });
     L('live-fill', 'fill', 'set', { 'fill-color': C.off, 'fill-opacity': 0 });
-    L('mask', 'fill', 'mask', { 'fill-color': C.ink, 'fill-opacity': 0 });
+    L('mask', 'fill', 'mask', { 'fill-color': '#5b6770', 'fill-opacity': 0 });
     L('vias', 'line', 'vias', { 'line-color': '#7f8b8f', 'line-opacity': 0,
       'line-width': ['match', ['get', 'highway'], ['primary', 'trunk', 'motorway', 'secondary'], 1.8, .55] });
     L('set-line', 'line', 'set', { 'line-color': ['case', ['boolean', ['feature-state', 'hover'], false], C.ink, '#ffffff'], 'line-width': ['case', ['boolean', ['feature-state', 'hover'], false], 2.5, .5], 'line-opacity': 0 });
@@ -105,10 +106,10 @@ Promise.all(['aoi.geojson', 'vias.geojson', 'setores.geojson', 'excluidos.geojso
     L('bS', 'line', 'bS', { 'line-color': C.ink, 'line-width': 1.6,  'line-dasharray': [4, 3], 'line-opacity': 0 });
     L('bL', 'line', 'bL', { 'line-color': C.ink, 'line-width': 1.6, 'line-opacity': 0 });
     L('rays', 'line', 'rays', { 'line-color': C.ink, 'line-width': 1.2, 'line-opacity': 0 });
-    L('rays-pt', 'circle', 'rays', { 'circle-radius': 2.6, 'circle-color': C.ink, 'circle-opacity': 0 }, { filter: ['==', ['geometry-type'], 'Point'] });
+    L('rays-pt', 'circle', 'rays', { 'circle-radius': 2.4, 'circle-color': '#7f8b8f', 'circle-opacity': 0 }, { filter: ['==', ['geometry-type'], 'Point'] });
     L('hl', 'line', 'hl', { 'line-color': C.ink, 'line-width': 2.5, 'line-dasharray': [2, 1.5], 'line-opacity': 0 });
     L('sau', 'circle', 'sau', { 'circle-radius': 0, 'circle-color': C.mag, 'circle-stroke-color': '#fff', 'circle-stroke-width': 2.2, 'circle-opacity': 0, 'circle-stroke-opacity': 0 });
-    L('laz', 'circle', 'laz', { 'circle-radius': 0, 'circle-color': C.green, 'circle-stroke-color': '#fff', 'circle-stroke-width': 2.2, 'circle-opacity': 0, 'circle-stroke-opacity': 0 });
+    L('laz', 'circle', 'laz', { 'circle-radius': 0, 'circle-color': C.laz, 'circle-stroke-color': '#fff', 'circle-stroke-width': 2.2, 'circle-opacity': 0, 'circle-stroke-opacity': 0 });
     m.setLight({ anchor: 'viewport', color: '#ffffff', intensity: .35, position: [1.4, 210, 35] });
   };
   const OP = { 'exc-fill': .1, 'exc-line': .8, 'set-fill': .08, 'dens-fill': .92, 'cls-fill': .9, 'live-fill': .9, mask: .2, vias: .85,
@@ -119,9 +120,10 @@ Promise.all(['aoi.geojson', 'vias.geojson', 'setores.geojson', 'excluidos.geojso
 
   /* ---------------- mapa da história ---------------- */
   const map = new maplibregl.Map({ container: 'map', style: STYLE, bounds: B.all, fitBoundsOptions: { padding: 40 }, attributionControl: false,
-    scrollZoom: false, dragRotate: true, pitchWithRotate: true, maxPitch: 70 });
+    scrollZoom: false, dragRotate: false, pitchWithRotate: false, maxPitch: 70 });
+  map.touchZoomRotate.disableRotation(); map.keyboard.disableRotation();   /* norte sempre para cima */
   map.addControl(new maplibregl.AttributionControl({ customAttribution: '© OpenStreetMap · IBGE 2022 · processado no QGIS', compact: true }), 'bottom-right');
-  map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bottom-left');
+  map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-left');
 
   map.on('load', () => {
     addBase(map);
@@ -156,7 +158,7 @@ Promise.all(['aoi.geojson', 'vias.geojson', 'setores.geojson', 'excluidos.geojso
     const live = (pts, field, color, maxR, stepEl) => p => {
       const R = Math.round(maxR * ease(clamp(p * 1.15)) / 10) * 10;
       map.getSource('ring').setData(fc(pts.map(c => ({ type: 'Feature', properties: { c: color }, geometry: { type: 'Polygon', coordinates: [circle(c[0], c[1], Math.max(R, 1))] } }))));
-      map.setPaintProperty('live-fill', 'fill-color', ['case', ['<=', ['get', field], R], color === C.mag ? '#9fd09a' : '#9fd09a', C.off]);
+      map.setPaintProperty('live-fill', 'fill-color', ['case', ['<=', ['get', field], R], C.near, C.off]);
       stepEl.querySelector('[data-live="r"]').textContent = fmt(R) + ' m';
       stepEl.querySelector('[data-live="p"]').textContent = fmt(cover(field, R), 1) + '%';
     };
@@ -184,12 +186,7 @@ Promise.all(['aoi.geojson', 'vias.geojson', 'setores.geojson', 'excluidos.geojso
     const densH = p => map.setPaintProperty('dens-3d', 'fill-extrusion-height', ['*', ['sqrt', ['get', 'dens']], 14 * ease(clamp(p * 1.6))]);
     const popH = field => p => map.setPaintProperty('pop-3d', 'fill-extrusion-height', ['*', ['get', 'pop'], 1800 / maxPop * ease(clamp(p * 1.6))]);
 
-    /* órbita lenta da câmera nas cenas 3D */
-    let orbit = null, userMoved = false;
-    map.on('mousedown', () => { userMoved = true; }); map.on('touchstart', () => { userMoved = true; });
-    const startOrbit = () => { stopOrbit(); if (reduce) return; userMoved = false;
-      const spin = () => { if (!userMoved && !map.isMoving()) map.setBearing(map.getBearing() - .06); orbit = requestAnimationFrame(spin); }; orbit = requestAnimationFrame(spin); };
-    const stopOrbit = () => { if (orbit) cancelAnimationFrame(orbit); orbit = null; };
+    /* sem órbita: a câmera fica sempre com o norte para cima */
 
     const sw = (c, t, cls = '') => `<div><i class="${cls}" style="background:${c}"></i>${t}</div>`;
     const ln = (c, t) => `<div><i class="ln" style="--c:${c}"></i>${t}</div>`;
@@ -203,30 +200,30 @@ Promise.all(['aoi.geojson', 'vias.geojson', 'setores.geojson', 'excluidos.geojso
       mancha: { on: ['vias', 'exc-fill', 'set-fill', 'set-line', 'mancha', 'mask'], b: B.all, pitch: 0, labels: 'x',
         enter: () => { map.setPaintProperty('exc-fill', 'fill-color', C.grey); tween(600, k => map.setPaintProperty('exc-fill', 'fill-opacity', .1 + .45 * k)); },
         leave: () => { map.setPaintProperty('exc-fill', 'fill-color', C.brown); },
-        leg: `<h4>Área de estudo</h4><div><i style="background:none;box-shadow:inset 0 0 0 2px ${C.mag}"></i>Mancha urbana contínua</div>${sw(C.grey, 'Fora do estudo')}` },
+        leg: `<h4>Área de estudo</h4><div><i style="background:none;box-shadow:inset 0 0 0 2px ${C.mag}"></i>Mancha urbana contínua</div>${sw(C.grey, 'Fora do estudo (sem dados)')}` },
       reproj: { on: ['vias', 'mask', 'set-fill', 'set-line', 'mancha', 'grid'], b: B.man, pitch: 0, labels: 'g',
         leg: `<h4>SIRGAS 2000 / UTM 22S</h4>${ln(C.mag, 'Grade de 2 km (EPSG:31982)')}` },
-      dens: { on: ['vias', 'mask', 'dens-3d', 'mancha'], b: B.man, pitch: 58, bearing: -25, orbit: true, prog: densH, leg: legD + '<div class="note">Altura ∝ √densidade</div>' },
-      'dens-ok': { on: ['vias', 'mask', 'dens-fill', 'set-line', 'mancha'], b: B.man, pitch: 0, leg: legD },
+      dens: { on: ['vias', 'mask', 'dens-3d', 'mancha'], b: B.man, pitch: 58,  prog: densH, leg: legD + sw('#a9b2b8', 'Fora da mancha (sem dados)') + '<div class="note">Altura ∝ √densidade</div>' },
+      'dens-ok': { on: ['vias', 'mask', 'dens-fill', 'set-line', 'mancha'], b: B.man, pitch: 0, leg: legD + sw('#a9b2b8', 'Fora da mancha (sem dados)') },
       c2: { on: ['vias', 'mask', 'set-fill', 'set-line', 'mancha'], b: B.man, pitch: 0 },
       saude: { on: ['vias', 'mask', 'set-fill', 'set-line', 'sau'], b: B.man, pitch: 0, enter: () => grow('sau', 7),
         leg: `<h4>OpenStreetMap</h4>${sw(C.mag, '17 clínicas e hospitais', 'pt')}` },
-      bufsaude: { on: ['vias', 'mask', 'live-fill', 'set-line', 'ring-fill', 'ring-line', 'sau'], b: B.man, pitch: 35, bearing: -10,
+      bufsaude: { on: ['vias', 'mask', 'live-fill', 'set-line', 'ring-fill', 'ring-line', 'sau'], b: B.man, pitch: 35, 
         enter: () => grow('sau', 7), progEl: el => live(ptsS, 'd_health', C.mag, 2000, el),
-        leg: `<h4>Buffer ao vivo</h4>${sw('#9fd09a', 'Setor dentro do raio')}${sw(C.off, 'Fora do raio')}${sw(C.mag, 'Unidade de saúde', 'pt')}` },
+        leg: `<h4>Buffer ao vivo</h4>${sw(C.near, 'Setor dentro do raio')}${sw(C.off, 'Fora do raio')}${sw(C.mag, 'Unidade de saúde', 'pt')}` },
       raios: { on: ['vias', 'mask', 'set-fill', 'set-line', 'rays', 'rays-pt', 'sau'], b: B.man, pitch: 0, enter: () => grow('sau', 7), prog: rayS,
-        leg: `<h4>Distância ao hub mais próximo</h4>${sw(C.ink, 'Centroide do setor', 'pt')}${sw(C.mag, 'Unidade de saúde', 'pt')}` },
-      clsaude: { on: ['vias', 'mask', 'pop-3d', 'sau'], b: B.man, pitch: 60, bearing: 30, orbit: true, enter: () => { map.setPaintProperty('pop-3d', 'fill-extrusion-color', clsColor('c_health', CL_S)); grow('sau', 6); },
+        leg: `<h4>Distância ao hub mais próximo</h4>${sw('#7f8b8f', 'Centroide do setor', 'pt')}${sw(C.mag, 'Unidade de saúde', 'pt')}` },
+      clsaude: { on: ['vias', 'mask', 'pop-3d', 'sau'], b: B.man, pitch: 60,  enter: () => { map.setPaintProperty('pop-3d', 'fill-extrusion-color', clsColor('c_health', CL_S)); grow('sau', 6); },
         prog: popH('c_health'), leg: legC('Distância à saúde', CL_S, '<div class="note">Altura = população do setor</div>') },
       'saude-ok': { on: ['vias', 'mask', 'cls-fill', 'set-line', 'bS', 'sau'], b: B.man, pitch: 0, enter: () => { map.setPaintProperty('cls-fill', 'fill-color', clsColor('c_health', CL_S)); map.setFilter('bS', ['<=', ['get', 'r'], 1000]); grow('sau', 7); },
         leg: legC('Distância à saúde', CL_S, ln(C.ink, 'Buffers 500 m · 1 km')) },
       c3: { on: ['vias', 'mask', 'set-fill', 'set-line', 'mancha'], b: B.man, pitch: 0 },
-      lazer: { on: ['vias', 'mask', 'live-fill', 'set-line', 'ring-fill', 'ring-line', 'laz'], b: B.man, pitch: 35, bearing: 10,
-        enter: () => grow('laz', 6.5), progEl: el => live(ptsL, 'd_green', C.green, 1600, el),
-        leg: `<h4>Buffer ao vivo</h4>${sw('#9fd09a', 'Setor dentro do raio')}${sw(C.off, 'Fora do raio')}${sw(C.green, 'Equipamento de lazer', 'pt')}` },
+      lazer: { on: ['vias', 'mask', 'live-fill', 'set-line', 'ring-fill', 'ring-line', 'laz'], b: B.man, pitch: 35, 
+        enter: () => grow('laz', 6.5), progEl: el => live(ptsL, 'd_green', C.laz, 1600, el),
+        leg: `<h4>Buffer ao vivo</h4>${sw(C.near, 'Setor dentro do raio')}${sw(C.off, 'Fora do raio')}${sw(C.laz, 'Equipamento de lazer', 'pt')}` },
       raioslazer: { on: ['vias', 'mask', 'set-fill', 'set-line', 'rays', 'rays-pt', 'laz'], b: B.man, pitch: 0, enter: () => grow('laz', 6.5), prog: rayL,
-        leg: `<h4>Distância ao hub mais próximo</h4>${sw(C.ink, 'Centroide do setor', 'pt')}${sw(C.green, 'Equipamento de lazer', 'pt')}` },
-      cllazer: { on: ['vias', 'mask', 'pop-3d', 'laz'], b: B.man, pitch: 60, bearing: -35, orbit: true, enter: () => { map.setPaintProperty('pop-3d', 'fill-extrusion-color', clsColor('c_green', CL_L)); grow('laz', 6); },
+        leg: `<h4>Distância ao hub mais próximo</h4>${sw('#7f8b8f', 'Centroide do setor', 'pt')}${sw(C.laz, 'Equipamento de lazer', 'pt')}` },
+      cllazer: { on: ['vias', 'mask', 'pop-3d', 'laz'], b: B.man, pitch: 60,  enter: () => { map.setPaintProperty('pop-3d', 'fill-extrusion-color', clsColor('c_green', CL_L)); grow('laz', 6); },
         prog: popH('c_green'), leg: legC('Distância ao lazer', CL_L, '<div class="note">Altura = população do setor</div>') },
       'lazer-ok': { on: ['vias', 'mask', 'cls-fill', 'set-line', 'bL', 'laz'], b: B.man, pitch: 0, enter: () => { map.setPaintProperty('cls-fill', 'fill-color', clsColor('c_green', CL_L)); map.setFilter('bL', ['<=', ['get', 'r'], 800]); grow('laz', 6.5); },
         leg: legC('Distância ao lazer', CL_L, ln(C.ink, 'Buffers 400 · 800 m')) }
@@ -237,7 +234,7 @@ Promise.all(['aoi.geojson', 'vias.geojson', 'setores.geojson', 'excluidos.geojso
     const fly = sc => { const cam = map.cameraForBounds(sc.b, { padding: pad() });
       if (!cam) return;
       const z = cam.zoom - (sc.pitch > 40 ? .35 : 0);
-      map.flyTo({ center: cam.center, zoom: z, pitch: sc.pitch || 0, bearing: sc.bearing || 0, duration: reduce ? 0 : 1600, essential: true }); };
+      map.flyTo({ center: cam.center, zoom: z, pitch: sc.pitch || 0, bearing: 0, duration: reduce ? 0 : 1600, essential: true }); };
 
     const steps = $$('.step');
     steps.filter(s => s.classList.contains('scrub')).forEach(s => {
@@ -247,7 +244,7 @@ Promise.all(['aoi.geojson', 'vias.geojson', 'setores.geojson', 'excluidos.geojso
     const go = el => {
       const key = el.dataset.step, sc = S[key]; if (!sc || key === cur) return;
       if (cur && S[cur].leave) S[cur].leave();
-      cur = key; curEl = el; stopOrbit();
+      cur = key; curEl = el;
       document.body.dataset.chap = el.dataset.chap;
       show(sc.on); showLabels(sc.labels);
       if (sc.enter) sc.enter();
@@ -255,7 +252,6 @@ Promise.all(['aoi.geojson', 'vias.geojson', 'setores.geojson', 'excluidos.geojso
       if (!['bufsaude', 'lazer'].includes(key)) map.getSource('ring').setData(fc([]));
       if (!['raios', 'raioslazer'].includes(key)) { map.getSource('rays').setData(fc([])); showLabels(sc.labels); }
       fly(sc);
-      if (sc.orbit) setTimeout(() => cur === key && startOrbit(), reduce ? 0 : 1700);
       $('#legend').innerHTML = sc.leg || '';
       const inChap = steps.filter(s => s.dataset.chap === el.dataset.chap);
       $('.hud').classList.toggle('off', el.classList.contains('chap'));
@@ -322,8 +318,9 @@ Promise.all(['aoi.geojson', 'vias.geojson', 'setores.geojson', 'excluidos.geojso
   labIO.observe($('#teste'));
   function initLab() {
     lab = new maplibregl.Map({ container: 'labmap', style: STYLE, bounds: B.man, fitBoundsOptions: { padding: 30 }, attributionControl: false,
-      scrollZoom: false, maxPitch: 70, pitch: 45, bearing: -15 });
-    lab.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
+      scrollZoom: false, maxPitch: 70, pitch: 45, bearing: 0, dragRotate: false, pitchWithRotate: false });
+    lab.touchZoomRotate.disableRotation(); lab.keyboard.disableRotation();
+    lab.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
     lab.addControl(new maplibregl.AttributionControl({ customAttribution: '© OpenStreetMap · IBGE 2022', compact: true }), 'bottom-right');
     let mode = 'saude';
     const range = $('#raio');
@@ -332,10 +329,10 @@ Promise.all(['aoi.geojson', 'vias.geojson', 'setores.geojson', 'excluidos.geojso
       ['vias', 'mask', 'live-fill', 'set-line', 'pop-3d', 'ring-fill', 'ring-line', 'sau', 'laz'].forEach(id => { lab.setLayoutProperty(id, 'visibility', 'visible'); setOp(lab, id, OP[id]); });
       lab.setPaintProperty('sau', 'circle-radius', 6.5); lab.setPaintProperty('laz', 'circle-radius', 6);
       const update = () => {
-        const R = +range.value, field = mode === 'saude' ? 'd_health' : 'd_green', pts = mode === 'saude' ? ptsS : ptsL, col = mode === 'saude' ? C.mag : C.green;
+        const R = +range.value, field = mode === 'saude' ? 'd_health' : 'd_green', pts = mode === 'saude' ? ptsS : ptsL, col = mode === 'saude' ? C.mag : C.laz;
         const inside = ['<=', ['get', field], R];
-        lab.setPaintProperty('live-fill', 'fill-color', ['case', inside, '#9fd09a', C.off]);
-        lab.setPaintProperty('pop-3d', 'fill-extrusion-color', ['case', inside, '#2e9d68', '#d6453a']);
+        lab.setPaintProperty('live-fill', 'fill-color', ['case', inside, C.near, C.off]);
+        lab.setPaintProperty('pop-3d', 'fill-extrusion-color', ['case', inside, C.acc[0], C.acc[3]]);
         lab.getSource('ring').setData(fc(pts.map(c => ({ type: 'Feature', properties: { c: col }, geometry: { type: 'Polygon', coordinates: [circle(c[0], c[1], R)] } }))));
         lab.setLayoutProperty('sau', 'visibility', mode === 'saude' ? 'visible' : 'none');
         lab.setLayoutProperty('laz', 'visibility', mode === 'lazer' ? 'visible' : 'none');
@@ -344,7 +341,7 @@ Promise.all(['aoi.geojson', 'vias.geojson', 'setores.geojson', 'excluidos.geojso
         $('#lab-pct').textContent = fmt(pc, 1) + '%';
         $('#lab-txt').textContent = `da população (${fmt(POP * pc / 100)} pessoas) mora a até ${fmt(R)} m de ${mode === 'saude' ? 'uma unidade de saúde' : 'um equipamento de lazer'}`;
         $('#lab-bar').style.width = pc + '%';
-        document.documentElement.style.setProperty('--labc', col);
+        document.documentElement.style.setProperty('--labc', mode === 'saude' ? C.mag : '#0b5f99');
       };
       const set3d = on => {
         lab.setLayoutProperty('pop-3d', 'visibility', on ? 'visible' : 'none');
