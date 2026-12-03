@@ -23,8 +23,6 @@ A meta 11.7 pede acesso para todos a espaços públicos seguros, inclusivos e ve
 
 Tudo foi feito no **QGIS 3.34**, em SIRGAS 2000 / UTM 22S (EPSG:31982), com as ferramentas da Caixa de Ferramentas de Processamento. As etapas estão no script [`qgis/ods11_campo_largo.py`](qgis/ods11_campo_largo.py), que roda no Terminal Python do QGIS, e o projeto pronto está em [`qgis/projeto/`](qgis/projeto/).
 
-**Cores e leitura:** os mapas usam paletas do ColorBrewer que funcionam para quem tem daltonismo, sem o par verde e vermelho: amarelo ao marrom na densidade, azul (perto) ao laranja (longe) nas distâncias e cinza hachurado onde não há dados, para não confundir com a classe de menor densidade. No site, o mapa é animado mas fica sempre com o norte para cima, para a atenção ficar nos dados.
-
 **Área de estudo:** os setores urbanos da sede ganharam um buffer de 100 m dissolvido, que junta os setores vizinhos em uma mancha só, e ficou só a maior parte. Assim saíram Ferraria (26 setores), Bateias (10) e 16 núcleos isolados da sede, que ficam longe da cidade. Ficaram 155 setores, 93.371 habitantes e 76,3 km².
 
 ### Análise 1 · Densidade demográfica por setor censitário

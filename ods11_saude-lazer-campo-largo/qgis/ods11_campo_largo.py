@@ -186,11 +186,8 @@ print('   lazer:', {k: round(v / POP * 100, 1) for k, v in TL.items()})
 
 # ---------------------------------------------------------------- estilos
 INK, PAPEL, MAG = '#13242e', '#fbfbf2', '#d6127e'
-# Paletas seguras para daltonismo (ColorBrewer): densidade em amarelo-laranja-marrom (YlOrBr) e
-# distância em azul (perto) até laranja (longe), sem o par verde/vermelho.
-DENS = ['#fff7bc', '#fec44f', '#fe9929', '#d95f0e', '#993404']
-ACC = ['#08519c', '#6baed6', '#fdae6b', '#e6550d']
-SEM_DADOS = '#d3d8dc'                  # cinza frio, nunca confundido com a classe mais baixa
+DENS = ['#f6ecd9', '#e9c99a', '#d89a5c', '#b8642a', '#7a3510']
+ACC = ['#1f8a5b', '#9fd09a', '#f2b366', '#d6453a']
 
 
 def fill(cor, borda='#ffffff', w=0.15):
@@ -217,11 +214,11 @@ def simples(l, sym):
 
 def contexto(sufixo):
     """Camadas de fundo de cada mapa: município, área urbana excluída e vias."""
-    m = simples(copia(limite, f'Município ({sufixo})'), fill('#f0f2f3', '#c4c9cc', .3))
-    e = copia(excl, 'Fora da área de estudo (sem dados)')
-    lp = QgsFillSymbol.createSimple({'color': SEM_DADOS, 'outline_style': 'no'})
+    m = simples(copia(limite, f'Município ({sufixo})'), fill('#f1efe3', '#c9c5b4', .3))
+    e = copia(excl, 'Área urbana fora do estudo')
+    lp = QgsFillSymbol.createSimple({'color': '#e4e1d3', 'outline_style': 'no'})
     from qgis.core import QgsLinePatternFillSymbolLayer
-    pat = QgsLinePatternFillSymbolLayer(); pat.setLineAngle(45); pat.setDistance(1.2); pat.setColor(QColor('#8d979d'))
+    pat = QgsLinePatternFillSymbolLayer(); pat.setLineAngle(45); pat.setDistance(1.2); pat.setColor(QColor('#b0ab98'))
     lp.appendSymbolLayer(pat); e.setRenderer(QgsSingleSymbolRenderer(lp))
     v = copia(vias, f'Vias ({sufixo})')
     v.setRenderer(QgsSingleSymbolRenderer(QgsLineSymbol.createSimple({'color': '#9aa3a4', 'width': '0.15'})))
@@ -345,7 +342,7 @@ for f in setores.getFeatures():
 ctx1 = contexto('mapa 1')
 pdfs = [layout('mapa1_densidade', 'Densidade demográfica', [d, ctx1[1], ctx1[2], ctx1[0]],
                'Habitantes por km²', br(POP / AREA, 0) + ' hab./km²',
-               f'densidade média da mancha urbana ({br(POP, 0)} habitantes em {setores.featureCount()} setores)', '#993404',
+               f'densidade média da mancha urbana ({br(POP, 0)} habitantes em {setores.featureCount()} setores)', '#a8551b',
                ('População por classe de densidade', [f'{k:<16} {br(v / POP * 100)}%' for k, v in td.items()]),
                'Classes por quantis aproximados (arredondados). Densidade = população residente (v0001) ÷ área do setor.',
                [d, ctx1[1]])]
@@ -367,7 +364,7 @@ b3a, b3b = anel(buf[('lazer', 400)], 'Buffer de 400 m', False), anel(buf[('lazer
 pdfs.append(layout('mapa3_acesso_lazer', 'Acesso a áreas verdes e de lazer',
                    [p3, b3a, b3b, s3, c3[1], c3[2], c3[0]],
                    'Distância do setor ao equipamento mais próximo', br(pct(TL, CL_L[:2])) + '%',
-                   'da população mora a até 800 m de um parque, playground ou quadra', '#08519c',
+                   'da população mora a até 800 m de um parque, playground ou quadra', '#1f8a5b',
                    ('População por faixa de distância', linhas(TL, CL_L)), NOTA, [s3, p3, b3a, b3b, c3[1]]))
 
 # camadas principais visíveis no painel de camadas
