@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acesso aos serviços públicos de saúde em Curitiba (PR) | ODS 3</title>
+<link rel="stylesheet" href="css/leaflet.css">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<div id="topo">
+  <div id="nav">
+    <button data-i="0" class="ativo">Mapa 1. Cobertura das UBS</button>
+    <button data-i="1">Mapa 2. Áreas de influência das UPAs</button>
+    <button data-i="2">Mapa 3. Áreas prioritárias</button>
+    <button id="bsobre">Sobre o trabalho</button>
+  </div>
+  <h1 id="titulo"></h1>
+  <p id="sub"></p>
+</div>
+<div id="map" role="application" aria-label="Mapa interativo"></div>
+<div id="sobre"><div class="c">
+  <button id="fechar">Fechar</button>
+  <h2>Acesso aos serviços públicos de saúde em Curitiba (PR): análise espacial à luz do ODS 3</h2>
+  <p>Trabalho final da disciplina Sistemas de Informação Geográfica, Universidade Federal do Paraná, Departamento de Geomática. Professora: Silvana Philippi Camboim. Autor: Victor Soares Martins. Curitiba, novembro de 2026. Documentação completa no <a href="https://github.com/LabgeolivreUFPR/sig_sdgs_2026/tree/main/ods03_acesso-saude-curitiba" target="_blank">README do repositório</a>.</p>
+  <p>O Objetivo de Desenvolvimento Sustentável 3 (Saúde e Bem-Estar) inclui, na meta 3.8, o acesso universal a serviços de saúde essenciais. Este mapa interativo apresenta três análises espaciais sobre a distância entre a população de Curitiba, registrada por setor censitário no Censo 2022, e as unidades públicas de saúde.</p>
+  <h3>Mapa 1. Cobertura das Unidades Básicas de Saúde</h3>
+  <p>Buffers em anéis de 500 m, 1 km e 2 km em torno das 108 UBS foram dissolvidos e cruzados com os 3.190 setores censitários. A população de cada faixa foi estimada por interpolação por área, isto é, a população do setor foi distribuída proporcionalmente à área do setor que cai em cada faixa.</p>
+  <h3>Mapa 2. Áreas de influência das UPAs</h3>
+  <p>Os polígonos de Voronoi associam cada ponto à Unidade de Pronto Atendimento mais próxima em linha reta. A mesma pergunta foi respondida pela rede viária do OpenStreetMap, com o algoritmo de Dijkstra, e as duas respostas foram comparadas. As cores mostram a alocação pela rede e a linha tracejada mostra os limites de Voronoi.</p>
+  <h3>Mapa 3. Áreas prioritárias</h3>
+  <p>Quatro critérios foram reclassificados em notas de 0 a 10 e somados com pesos iguais por álgebra de mapas: distância à UBS pela rede, distância à UPA pela rede, densidade demográfica e vulnerabilidade social (setores de favelas e comunidades urbanas e número médio de moradores por domicílio). O resultado foi resumido por setor e por bairro, e os agrupamentos foram testados com o índice de Moran e o LISA.</p>
+  <h3>Dados</h3>
+  <p>IBGE, Censo Demográfico 2022 (malha de setores censitários com atributos e agregados por setores). OpenStreetMap (UBS e rede viária, coleta em novembro de 2026). Prefeitura Municipal de Curitiba (localização das UPAs). Sistema de referência SIRGAS 2000; processamento em projeção UTM, fuso 22 S, em grade de 10 m.</p>
+  <p>Clique em qualquer ponto do município para consultar os dados do bairro, ou clique em uma UBS ou UPA.</p>
+</div></div>
+<script src="js/leaflet.js"></script>
+<script src="data/dados.js"></script>
+<script src="js/mapa.js"></script>
+</body>
+</html>
