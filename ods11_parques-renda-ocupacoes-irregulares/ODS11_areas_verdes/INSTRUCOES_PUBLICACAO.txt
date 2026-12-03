@@ -1,0 +1,6 @@
+PUBLICAÇÃO QGIS2WEB - Curitiba ODS 11
+
+Envie para o Netlify Drop a pasta publicacao_web_pronta que contém index.html na raiz. Alternativamente envie este ZIP, verificando se o serviço extrai o index.html na raiz do site.
+Depois teste o link em janela anônima, abra o controle de camadas e confira os três mapas. Para visualizar cada análise sem sobreposição, desmarque a camada anterior antes de marcar a próxima.
+
+O mapa 2 inicia visível.
