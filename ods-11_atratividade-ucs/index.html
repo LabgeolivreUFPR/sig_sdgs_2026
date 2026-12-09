@@ -36,14 +36,14 @@
         <script src="js/labelgun.min.js"></script>
         <script src="js/labels.js"></script>
         <script src="js/leaflet.photon.js"></script>
-        <script src="data/IlhadeFlorianpolis_1.js"></script>
-        <script src="data/UCs_2.js"></script>
-        <script src="data/UCsndicedeAtratividade_3.js"></script>
-        <script src="data/UCsndicedeAcessibilidadeFsica_4.js"></script>
-        <script src="data/UCsndicedeAcessibilidadeVisual_5.js"></script>
-        <script src="data/UCsndicedeDiversidadePaisagsticaPotencial_6.js"></script>
+        <script src="data/IlhadeFlorianpolis_2.js"></script>
+        <script src="data/UCs_3.js"></script>
+        <script src="data/UCsIAndicedeAtratividade_4.js"></script>
+        <script src="data/UCsndicedeAcessibilidadeFsica_5.js"></script>
+        <script src="data/UCsndicedeAcessibilidadeVisual_6.js"></script>
         <script src="data/CategoriaseGruposdePaisagens_7.js"></script>
-        <script src="data/Trilhas_8.js"></script>
+        <script src="data/UCsndicedeDiversidadePaisagsticaPotencial_8.js"></script>
+        <script src="data/TrilhasElevaoAcumulada_9.js"></script>
         <script>
         var highlightLayer;
         function highlightFeature(e) {
@@ -54,7 +54,18 @@
             zoomControl:false, maxZoom:28, minZoom:1
         })
         var hash = new L.Hash(map);
-        map.attributionControl.setPrefix('<a href="https://github.com/qgis2web/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
+        map.attributionControl.setPrefix('<b>Fontes:</b> ' +
+    '<a href="https://geoportal.pmf.sc.gov.br/downloads" target="_blank">Prefeitura de Florianópolis - Geoportal e FLORAM</a> | ' +
+    '<a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a> | ' +
+    '<a href="https://github.com/qgis2web/qgis2web" target="_blank">qgis2web</a> - ' +
+    '<a href="https://leafletjs.com/" target="_blank">Leaflet</a> - ' +
+    '<a href="https://qgis.org/" target="_blank">QGIS</a> | ' +
+    '<a href="https://www.esri.com/en-us/arcgis/products/arcgis-living-atlas" target="_blank">ESRI World Imagery</a><br>' +
+ '<b>Sistema de Referência Cartográfica:</b> ' +
+    'SIRGAS 2000 / UTM zona 22S (EPSG:31982)<br>' +
+
+    'Dados coletados e processados no âmbito da disciplina SIG, UFPR (2026).'
+);
         var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
         // remove popup's row if "visible-with-data"
         function removeEmptyRowsFromPopupContent(content, feature) {
@@ -137,10 +148,23 @@
                 map.fitBounds(bounds_group.getBounds());
             }
         }
-        map.createPane('pane_ESRISatellite_0');
-        map.getPane('pane_ESRISatellite_0').style.zIndex = 400;
-        var layer_ESRISatellite_0 = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-            pane: 'pane_ESRISatellite_0',
+        map.createPane('pane_OSMStandard_0');
+        map.getPane('pane_OSMStandard_0').style.zIndex = 400;
+        var layer_OSMStandard_0 = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            pane: 'pane_OSMStandard_0',
+            opacity: 1.0,
+            attribution: '<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors, CC-BY-SA</a>',
+            minZoom: 1,
+            maxZoom: 28,
+            minNativeZoom: 0,
+            maxNativeZoom: 19
+        });
+        layer_OSMStandard_0;
+        map.addLayer(layer_OSMStandard_0);
+        map.createPane('pane_ESRISatellite_1');
+        map.getPane('pane_ESRISatellite_1').style.zIndex = 401;
+        var layer_ESRISatellite_1 = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+            pane: 'pane_ESRISatellite_1',
             opacity: 1.0,
             attribution: '',
             minZoom: 1,
@@ -148,9 +172,9 @@
             minNativeZoom: 0,
             maxNativeZoom: 20
         });
-        layer_ESRISatellite_0;
-        map.addLayer(layer_ESRISatellite_0);
-        function pop_IlhadeFlorianpolis_1(feature, layer) {
+        layer_ESRISatellite_1;
+        map.addLayer(layer_ESRISatellite_1);
+        function pop_IlhadeFlorianpolis_2(feature, layer) {
             layer.on({
                 mouseout: function(e) {
                     if (typeof layer.closePopup == 'function') {
@@ -172,9 +196,9 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_IlhadeFlorianpolis_1_0() {
+        function style_IlhadeFlorianpolis_2_0() {
             return {
-                pane: 'pane_IlhadeFlorianpolis_1',
+                pane: 'pane_IlhadeFlorianpolis_2',
                 opacity: 1,
                 color: 'rgba(35,35,35,1.0)',
                 dashArray: '',
@@ -187,21 +211,21 @@
                 interactive: true,
             }
         }
-        map.createPane('pane_IlhadeFlorianpolis_1');
-        map.getPane('pane_IlhadeFlorianpolis_1').style.zIndex = 401;
-        map.getPane('pane_IlhadeFlorianpolis_1').style['mix-blend-mode'] = 'normal';
-        var layer_IlhadeFlorianpolis_1 = new L.geoJson(json_IlhadeFlorianpolis_1, {
+        map.createPane('pane_IlhadeFlorianpolis_2');
+        map.getPane('pane_IlhadeFlorianpolis_2').style.zIndex = 402;
+        map.getPane('pane_IlhadeFlorianpolis_2').style['mix-blend-mode'] = 'normal';
+        var layer_IlhadeFlorianpolis_2 = new L.geoJson(json_IlhadeFlorianpolis_2, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_IlhadeFlorianpolis_1',
-            layerName: 'layer_IlhadeFlorianpolis_1',
-            pane: 'pane_IlhadeFlorianpolis_1',
-            onEachFeature: pop_IlhadeFlorianpolis_1,
-            style: style_IlhadeFlorianpolis_1_0,
+            dataVar: 'json_IlhadeFlorianpolis_2',
+            layerName: 'layer_IlhadeFlorianpolis_2',
+            pane: 'pane_IlhadeFlorianpolis_2',
+            onEachFeature: pop_IlhadeFlorianpolis_2,
+            style: style_IlhadeFlorianpolis_2_0,
         });
-        bounds_group.addLayer(layer_IlhadeFlorianpolis_1);
-        map.addLayer(layer_IlhadeFlorianpolis_1);
-        function pop_UCs_2(feature, layer) {
+        bounds_group.addLayer(layer_IlhadeFlorianpolis_2);
+        map.addLayer(layer_IlhadeFlorianpolis_2);
+        function pop_UCs_3(feature, layer) {
             layer.on({
                 mouseout: function(e) {
                     if (typeof layer.closePopup == 'function') {
@@ -216,15 +240,15 @@
             });
             var popupContent = '<table>\
                     <tr>\
-                        <th scope="row">nome</th>\
+                        <th scope="row">Nome UC</th>\
                         <td class="visible-with-data" id="nome">' + (feature.properties['nome'] !== null ? autolinker.link(String(feature.properties['nome']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <th scope="row">administra</th>\
+                        <th scope="row">Gestão</th>\
                         <td class="visible-with-data" id="administra">' + (feature.properties['administra'] !== null ? autolinker.link(String(feature.properties['administra']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <th scope="row">tipo_unida</th>\
+                        <th scope="row">Tipo UC</th>\
                         <td class="visible-with-data" id="tipo_unida">' + (feature.properties['tipo_unida'] !== null ? autolinker.link(String(feature.properties['tipo_unida']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                 </table>';
@@ -235,9 +259,9 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_UCs_2_0() {
+        function style_UCs_3_0() {
             return {
-                pane: 'pane_UCs_2',
+                pane: 'pane_UCs_3',
                 opacity: 1,
                 color: 'rgba(191,191,191,1.0)',
                 dashArray: '5.0,1.0',
@@ -250,21 +274,21 @@
                 interactive: true,
             }
         }
-        map.createPane('pane_UCs_2');
-        map.getPane('pane_UCs_2').style.zIndex = 402;
-        map.getPane('pane_UCs_2').style['mix-blend-mode'] = 'normal';
-        var layer_UCs_2 = new L.geoJson(json_UCs_2, {
+        map.createPane('pane_UCs_3');
+        map.getPane('pane_UCs_3').style.zIndex = 403;
+        map.getPane('pane_UCs_3').style['mix-blend-mode'] = 'normal';
+        var layer_UCs_3 = new L.geoJson(json_UCs_3, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_UCs_2',
-            layerName: 'layer_UCs_2',
-            pane: 'pane_UCs_2',
-            onEachFeature: pop_UCs_2,
-            style: style_UCs_2_0,
+            dataVar: 'json_UCs_3',
+            layerName: 'layer_UCs_3',
+            pane: 'pane_UCs_3',
+            onEachFeature: pop_UCs_3,
+            style: style_UCs_3_0,
         });
-        bounds_group.addLayer(layer_UCs_2);
-        map.addLayer(layer_UCs_2);
-        function pop_UCsndicedeAtratividade_3(feature, layer) {
+        bounds_group.addLayer(layer_UCs_3);
+        map.addLayer(layer_UCs_3);
+        function pop_UCsIAndicedeAtratividade_4(feature, layer) {
             layer.on({
                 mouseout: function(e) {
                     if (typeof layer.closePopup == 'function') {
@@ -282,31 +306,31 @@
                         <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <th scope="row">nome</th>\
+                        <th scope="row">Nome UC</th>\
                         <td class="visible-with-data" id="nome">' + (feature.properties['nome'] !== null ? autolinker.link(String(feature.properties['nome']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <th scope="row">administra</th>\
+                        <th scope="row">Gestão</th>\
                         <td class="visible-with-data" id="administra">' + (feature.properties['administra'] !== null ? autolinker.link(String(feature.properties['administra']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <th scope="row">tipo_unida</th>\
+                        <th scope="row">Tipo UC</th>\
                         <td class="visible-with-data" id="tipo_unida">' + (feature.properties['tipo_unida'] !== null ? autolinker.link(String(feature.properties['tipo_unida']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <th scope="row">IDPP</th>\
+                        <th scope="row">Índice de Diversidade Paisagística Potencial (IDPP)</th>\
                         <td class="visible-with-data" id="IDPP">' + (feature.properties['IDPP'] !== null ? autolinker.link(String(feature.properties['IDPP']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <th scope="row">IAV</th>\
+                        <th scope="row">Índice de Acessibilidade Visual (IAV)</th>\
                         <td class="visible-with-data" id="IAV">' + (feature.properties['IAV'] !== null ? autolinker.link(String(feature.properties['IAV']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <th scope="row">IAF</th>\
+                        <th scope="row">Índice de Acessibilidade Física (IAF)</th>\
                         <td class="visible-with-data" id="IAF">' + (feature.properties['IAF'] !== null ? autolinker.link(String(feature.properties['IAF']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <th scope="row">IA</th>\
+                        <th scope="row">Índice de Atratividade (IA)</th>\
                         <td class="visible-with-data" id="IA">' + (feature.properties['IA'] !== null ? autolinker.link(String(feature.properties['IA']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                 </table>';
@@ -317,68 +341,68 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_UCsndicedeAtratividade_3_0(feature) {
+        function style_UCsIAndicedeAtratividade_4_0(feature) {
             if (feature.properties['IA'] >= 0.000000 && feature.properties['IA'] <= 0.672390 ) {
                 return {
-                pane: 'pane_UCsndicedeAtratividade_3',
+                pane: 'pane_UCsIAndicedeAtratividade_4',
                 opacity: 1,
-                color: 'rgba(255,255,255,1.0)',
+                color: 'rgba(207,252,189,1.0)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(254,224,210,1.0)',
+                fillColor: 'rgba(207,252,189,0.5019607843137255)',
                 interactive: true,
             }
             }
             if (feature.properties['IA'] >= 0.672390 && feature.properties['IA'] <= 0.789224 ) {
                 return {
-                pane: 'pane_UCsndicedeAtratividade_3',
+                pane: 'pane_UCsIAndicedeAtratividade_4',
                 opacity: 1,
-                color: 'rgba(255,255,255,1.0)',
+                color: 'rgba(120,198,121,1.0)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(251,112,80,1.0)',
+                fillColor: 'rgba(120,198,121,0.5019607843137255)',
                 interactive: true,
             }
             }
             if (feature.properties['IA'] >= 0.789224 && feature.properties['IA'] <= 0.922302 ) {
                 return {
-                pane: 'pane_UCsndicedeAtratividade_3',
+                pane: 'pane_UCsIAndicedeAtratividade_4',
                 opacity: 1,
-                color: 'rgba(255,255,255,1.0)',
+                color: 'rgba(0,68,27,1.0)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(103,0,13,1.0)',
+                fillColor: 'rgba(0,68,27,0.5019607843137255)',
                 interactive: true,
             }
             }
         }
-        map.createPane('pane_UCsndicedeAtratividade_3');
-        map.getPane('pane_UCsndicedeAtratividade_3').style.zIndex = 403;
-        map.getPane('pane_UCsndicedeAtratividade_3').style['mix-blend-mode'] = 'normal';
-        var layer_UCsndicedeAtratividade_3 = new L.geoJson(json_UCsndicedeAtratividade_3, {
+        map.createPane('pane_UCsIAndicedeAtratividade_4');
+        map.getPane('pane_UCsIAndicedeAtratividade_4').style.zIndex = 404;
+        map.getPane('pane_UCsIAndicedeAtratividade_4').style['mix-blend-mode'] = 'normal';
+        var layer_UCsIAndicedeAtratividade_4 = new L.geoJson(json_UCsIAndicedeAtratividade_4, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_UCsndicedeAtratividade_3',
-            layerName: 'layer_UCsndicedeAtratividade_3',
-            pane: 'pane_UCsndicedeAtratividade_3',
-            onEachFeature: pop_UCsndicedeAtratividade_3,
-            style: style_UCsndicedeAtratividade_3_0,
+            dataVar: 'json_UCsIAndicedeAtratividade_4',
+            layerName: 'layer_UCsIAndicedeAtratividade_4',
+            pane: 'pane_UCsIAndicedeAtratividade_4',
+            onEachFeature: pop_UCsIAndicedeAtratividade_4,
+            style: style_UCsIAndicedeAtratividade_4_0,
         });
-        bounds_group.addLayer(layer_UCsndicedeAtratividade_3);
-        map.addLayer(layer_UCsndicedeAtratividade_3);
-        function pop_UCsndicedeAcessibilidadeFsica_4(feature, layer) {
+        bounds_group.addLayer(layer_UCsIAndicedeAtratividade_4);
+        map.addLayer(layer_UCsIAndicedeAtratividade_4);
+        function pop_UCsndicedeAcessibilidadeFsica_5(feature, layer) {
             layer.on({
                 mouseout: function(e) {
                     if (typeof layer.closePopup == 'function') {
@@ -393,23 +417,23 @@
             });
             var popupContent = '<table>\
                     <tr>\
-                        <th scope="row">nome</th>\
+                        <th scope="row">Nome UC</th>\
                         <td class="visible-with-data" id="nome">' + (feature.properties['nome'] !== null ? autolinker.link(String(feature.properties['nome']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <th scope="row">administra</th>\
+                        <th scope="row">Gestão</th>\
                         <td class="visible-with-data" id="administra">' + (feature.properties['administra'] !== null ? autolinker.link(String(feature.properties['administra']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <th scope="row">tipo_unida</th>\
+                        <th scope="row">Tipo UC</th>\
                         <td class="visible-with-data" id="tipo_unida">' + (feature.properties['tipo_unida'] !== null ? autolinker.link(String(feature.properties['tipo_unida']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <th scope="row">tempo_sum</th>\
+                        <th scope="row">Tempo Total</th>\
                         <td class="visible-with-data" id="tempo_sum">' + (feature.properties['tempo_sum'] !== null ? autolinker.link(String(feature.properties['tempo_sum']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <th scope="row">IAF</th>\
+                        <th scope="row">Índice de Acessibilidade Física (IAF)</th>\
                         <td class="visible-with-data" id="IAF">' + (feature.properties['IAF'] !== null ? autolinker.link(String(feature.properties['IAF']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                 </table>';
@@ -420,68 +444,68 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_UCsndicedeAcessibilidadeFsica_4_0(feature) {
+        function style_UCsndicedeAcessibilidadeFsica_5_0(feature) {
             if (feature.properties['IAF'] >= 0.000000 && feature.properties['IAF'] <= 0.667733 ) {
                 return {
-                pane: 'pane_UCsndicedeAcessibilidadeFsica_4',
+                pane: 'pane_UCsndicedeAcessibilidadeFsica_5',
                 opacity: 1,
-                color: 'rgba(255,255,255,1.0)',
+                color: 'rgba(254,217,142,1.0)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(222,235,247,1.0)',
+                fillColor: 'rgba(254,217,142,0.5019607843137255)',
                 interactive: true,
             }
             }
             if (feature.properties['IAF'] >= 0.667733 && feature.properties['IAF'] <= 0.891622 ) {
                 return {
-                pane: 'pane_UCsndicedeAcessibilidadeFsica_4',
+                pane: 'pane_UCsndicedeAcessibilidadeFsica_5',
                 opacity: 1,
-                color: 'rgba(255,255,255,1.0)',
+                color: 'rgba(254,153,41,1.0)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(115,178,216,1.0)',
+                fillColor: 'rgba(254,153,41,0.5019607843137255)',
                 interactive: true,
             }
             }
             if (feature.properties['IAF'] >= 0.891622 && feature.properties['IAF'] <= 1.000000 ) {
                 return {
-                pane: 'pane_UCsndicedeAcessibilidadeFsica_4',
+                pane: 'pane_UCsndicedeAcessibilidadeFsica_5',
                 opacity: 1,
-                color: 'rgba(255,255,255,1.0)',
+                color: 'rgba(153,52,4,1.0)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(8,48,107,1.0)',
+                fillColor: 'rgba(153,52,4,0.5019607843137255)',
                 interactive: true,
             }
             }
         }
-        map.createPane('pane_UCsndicedeAcessibilidadeFsica_4');
-        map.getPane('pane_UCsndicedeAcessibilidadeFsica_4').style.zIndex = 404;
-        map.getPane('pane_UCsndicedeAcessibilidadeFsica_4').style['mix-blend-mode'] = 'normal';
-        var layer_UCsndicedeAcessibilidadeFsica_4 = new L.geoJson(json_UCsndicedeAcessibilidadeFsica_4, {
+        map.createPane('pane_UCsndicedeAcessibilidadeFsica_5');
+        map.getPane('pane_UCsndicedeAcessibilidadeFsica_5').style.zIndex = 405;
+        map.getPane('pane_UCsndicedeAcessibilidadeFsica_5').style['mix-blend-mode'] = 'normal';
+        var layer_UCsndicedeAcessibilidadeFsica_5 = new L.geoJson(json_UCsndicedeAcessibilidadeFsica_5, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_UCsndicedeAcessibilidadeFsica_4',
-            layerName: 'layer_UCsndicedeAcessibilidadeFsica_4',
-            pane: 'pane_UCsndicedeAcessibilidadeFsica_4',
-            onEachFeature: pop_UCsndicedeAcessibilidadeFsica_4,
-            style: style_UCsndicedeAcessibilidadeFsica_4_0,
+            dataVar: 'json_UCsndicedeAcessibilidadeFsica_5',
+            layerName: 'layer_UCsndicedeAcessibilidadeFsica_5',
+            pane: 'pane_UCsndicedeAcessibilidadeFsica_5',
+            onEachFeature: pop_UCsndicedeAcessibilidadeFsica_5,
+            style: style_UCsndicedeAcessibilidadeFsica_5_0,
         });
-        bounds_group.addLayer(layer_UCsndicedeAcessibilidadeFsica_4);
-        map.addLayer(layer_UCsndicedeAcessibilidadeFsica_4);
-        function pop_UCsndicedeAcessibilidadeVisual_5(feature, layer) {
+        bounds_group.addLayer(layer_UCsndicedeAcessibilidadeFsica_5);
+        map.addLayer(layer_UCsndicedeAcessibilidadeFsica_5);
+        function pop_UCsndicedeAcessibilidadeVisual_6(feature, layer) {
             layer.on({
                 mouseout: function(e) {
                     if (typeof layer.closePopup == 'function') {
@@ -496,39 +520,31 @@
             });
             var popupContent = '<table>\
                     <tr>\
-                        <th scope="row">nome</th>\
+                        <th scope="row">Nome UC</th>\
                         <td class="visible-with-data" id="nome">' + (feature.properties['nome'] !== null ? autolinker.link(String(feature.properties['nome']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <th scope="row">administra</th>\
+                        <th scope="row">Gestão</th>\
                         <td class="visible-with-data" id="administra">' + (feature.properties['administra'] !== null ? autolinker.link(String(feature.properties['administra']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <th scope="row">tipo_unida</th>\
+                        <th scope="row">Tipo UC</th>\
                         <td class="visible-with-data" id="tipo_unida">' + (feature.properties['tipo_unida'] !== null ? autolinker.link(String(feature.properties['tipo_unida']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <th scope="row">_mean</th>\
+                        <th scope="row">Média</th>\
                         <td class="visible-with-data" id="_mean">' + (feature.properties['_mean'] !== null ? autolinker.link(String(feature.properties['_mean']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <th scope="row">_median</th>\
-                        <td class="visible-with-data" id="_median">' + (feature.properties['_median'] !== null ? autolinker.link(String(feature.properties['_median']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <th scope="row">_stdev</th>\
-                        <td class="visible-with-data" id="_stdev">' + (feature.properties['_stdev'] !== null ? autolinker.link(String(feature.properties['_stdev']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <th scope="row">_min</th>\
+                        <th scope="row">Mínimo</th>\
                         <td class="visible-with-data" id="_min">' + (feature.properties['_min'] !== null ? autolinker.link(String(feature.properties['_min']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <th scope="row">_max</th>\
+                        <th scope="row">Máximo</th>\
                         <td class="visible-with-data" id="_max">' + (feature.properties['_max'] !== null ? autolinker.link(String(feature.properties['_max']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <th scope="row">IAV</th>\
+                        <th scope="row">Índice de Acessibilidade Visual (IAV)</th>\
                         <td class="visible-with-data" id="IAV">' + (feature.properties['IAV'] !== null ? autolinker.link(String(feature.properties['IAV']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                 </table>';
@@ -539,182 +555,67 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_UCsndicedeAcessibilidadeVisual_5_0(feature) {
+        function style_UCsndicedeAcessibilidadeVisual_6_0(feature) {
             if (feature.properties['IAV'] >= 0.000000 && feature.properties['IAV'] <= 0.768391 ) {
                 return {
-                pane: 'pane_UCsndicedeAcessibilidadeVisual_5',
+                pane: 'pane_UCsndicedeAcessibilidadeVisual_6',
                 opacity: 1,
-                color: 'rgba(255,255,255,1.0)',
+                color: 'rgba(188,189,220,1.0)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(254,230,206,1.0)',
+                fillColor: 'rgba(188,189,220,0.5019607843137255)',
                 interactive: true,
             }
             }
             if (feature.properties['IAV'] >= 0.768391 && feature.properties['IAV'] <= 0.913010 ) {
                 return {
-                pane: 'pane_UCsndicedeAcessibilidadeVisual_5',
+                pane: 'pane_UCsndicedeAcessibilidadeVisual_6',
                 opacity: 1,
-                color: 'rgba(255,255,255,1.0)',
+                color: 'rgba(147,135,192,1.0)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(253,146,67,1.0)',
+                fillColor: 'rgba(147,135,192,0.5019607843137255)',
                 interactive: true,
             }
             }
             if (feature.properties['IAV'] >= 0.913010 && feature.properties['IAV'] <= 1.000000 ) {
                 return {
-                pane: 'pane_UCsndicedeAcessibilidadeVisual_5',
+                pane: 'pane_UCsndicedeAcessibilidadeVisual_6',
                 opacity: 1,
-                color: 'rgba(255,255,255,1.0)',
+                color: 'rgba(63,0,125,1.0)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(127,39,4,1.0)',
+                fillColor: 'rgba(63,0,125,0.5019607843137255)',
                 interactive: true,
             }
             }
         }
-        map.createPane('pane_UCsndicedeAcessibilidadeVisual_5');
-        map.getPane('pane_UCsndicedeAcessibilidadeVisual_5').style.zIndex = 405;
-        map.getPane('pane_UCsndicedeAcessibilidadeVisual_5').style['mix-blend-mode'] = 'normal';
-        var layer_UCsndicedeAcessibilidadeVisual_5 = new L.geoJson(json_UCsndicedeAcessibilidadeVisual_5, {
+        map.createPane('pane_UCsndicedeAcessibilidadeVisual_6');
+        map.getPane('pane_UCsndicedeAcessibilidadeVisual_6').style.zIndex = 406;
+        map.getPane('pane_UCsndicedeAcessibilidadeVisual_6').style['mix-blend-mode'] = 'normal';
+        var layer_UCsndicedeAcessibilidadeVisual_6 = new L.geoJson(json_UCsndicedeAcessibilidadeVisual_6, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_UCsndicedeAcessibilidadeVisual_5',
-            layerName: 'layer_UCsndicedeAcessibilidadeVisual_5',
-            pane: 'pane_UCsndicedeAcessibilidadeVisual_5',
-            onEachFeature: pop_UCsndicedeAcessibilidadeVisual_5,
-            style: style_UCsndicedeAcessibilidadeVisual_5_0,
+            dataVar: 'json_UCsndicedeAcessibilidadeVisual_6',
+            layerName: 'layer_UCsndicedeAcessibilidadeVisual_6',
+            pane: 'pane_UCsndicedeAcessibilidadeVisual_6',
+            onEachFeature: pop_UCsndicedeAcessibilidadeVisual_6,
+            style: style_UCsndicedeAcessibilidadeVisual_6_0,
         });
-        bounds_group.addLayer(layer_UCsndicedeAcessibilidadeVisual_5);
-        map.addLayer(layer_UCsndicedeAcessibilidadeVisual_5);
-        function pop_UCsndicedeDiversidadePaisagsticaPotencial_6(feature, layer) {
-            layer.on({
-                mouseout: function(e) {
-                    if (typeof layer.closePopup == 'function') {
-                        layer.closePopup();
-                    } else {
-                        layer.eachLayer(function(feature){
-                            feature.closePopup()
-                        });
-                    }
-                },
-                mouseover: highlightFeature,
-            });
-            var popupContent = '<table>\
-                    <tr>\
-                        <th scope="row">nome</th>\
-                        <td class="visible-with-data" id="nome">' + (feature.properties['nome'] !== null ? autolinker.link(String(feature.properties['nome']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <th scope="row">administra</th>\
-                        <td class="visible-with-data" id="administra">' + (feature.properties['administra'] !== null ? autolinker.link(String(feature.properties['administra']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <th scope="row">tipo_unida</th>\
-                        <td class="visible-with-data" id="tipo_unida">' + (feature.properties['tipo_unida'] !== null ? autolinker.link(String(feature.properties['tipo_unida']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <th scope="row">riqueza_cat</th>\
-                        <td class="visible-with-data" id="riqueza_cat">' + (feature.properties['riqueza_cat'] !== null ? autolinker.link(String(feature.properties['riqueza_cat']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <th scope="row">RC</th>\
-                        <td class="visible-with-data" id="RC">' + (feature.properties['RC'] !== null ? autolinker.link(String(feature.properties['RC']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <th scope="row">riqueza_grp</th>\
-                        <td class="visible-with-data" id="riqueza_grp">' + (feature.properties['riqueza_grp'] !== null ? autolinker.link(String(feature.properties['riqueza_grp']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <th scope="row">RG</th>\
-                        <td class="visible-with-data" id="RG">' + (feature.properties['RG'] !== null ? autolinker.link(String(feature.properties['RG']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <th scope="row">IDPP</th>\
-                        <td class="visible-with-data" id="IDPP">' + (feature.properties['IDPP'] !== null ? autolinker.link(String(feature.properties['IDPP']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                </table>';
-            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
-			layer.on('popupopen', function(e) {
-				addClassToPopupIfMedia(content, e.popup);
-			});
-			layer.bindPopup(content, { maxHeight: 400 });
-        }
-
-        function style_UCsndicedeDiversidadePaisagsticaPotencial_6_0(feature) {
-            if (feature.properties['IDPP'] >= 0.625000 && feature.properties['IDPP'] <= 0.875000 ) {
-                return {
-                pane: 'pane_UCsndicedeDiversidadePaisagsticaPotencial_6',
-                opacity: 1,
-                color: 'rgba(255,255,255,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(199,233,192,1.0)',
-                interactive: true,
-            }
-            }
-            if (feature.properties['IDPP'] >= 0.875000 && feature.properties['IDPP'] <= 1.416667 ) {
-                return {
-                pane: 'pane_UCsndicedeDiversidadePaisagsticaPotencial_6',
-                opacity: 1,
-                color: 'rgba(255,255,255,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(123,199,124,1.0)',
-                interactive: true,
-            }
-            }
-            if (feature.properties['IDPP'] >= 1.416667 && feature.properties['IDPP'] <= 2.000000 ) {
-                return {
-                pane: 'pane_UCsndicedeDiversidadePaisagsticaPotencial_6',
-                opacity: 1,
-                color: 'rgba(255,255,255,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(0,68,27,1.0)',
-                interactive: true,
-            }
-            }
-        }
-        map.createPane('pane_UCsndicedeDiversidadePaisagsticaPotencial_6');
-        map.getPane('pane_UCsndicedeDiversidadePaisagsticaPotencial_6').style.zIndex = 406;
-        map.getPane('pane_UCsndicedeDiversidadePaisagsticaPotencial_6').style['mix-blend-mode'] = 'normal';
-        var layer_UCsndicedeDiversidadePaisagsticaPotencial_6 = new L.geoJson(json_UCsndicedeDiversidadePaisagsticaPotencial_6, {
-            attribution: '',
-            interactive: true,
-            dataVar: 'json_UCsndicedeDiversidadePaisagsticaPotencial_6',
-            layerName: 'layer_UCsndicedeDiversidadePaisagsticaPotencial_6',
-            pane: 'pane_UCsndicedeDiversidadePaisagsticaPotencial_6',
-            onEachFeature: pop_UCsndicedeDiversidadePaisagsticaPotencial_6,
-            style: style_UCsndicedeDiversidadePaisagsticaPotencial_6_0,
-        });
-        bounds_group.addLayer(layer_UCsndicedeDiversidadePaisagsticaPotencial_6);
-        map.addLayer(layer_UCsndicedeDiversidadePaisagsticaPotencial_6);
+        bounds_group.addLayer(layer_UCsndicedeAcessibilidadeVisual_6);
+        map.addLayer(layer_UCsndicedeAcessibilidadeVisual_6);
         function pop_CategoriaseGruposdePaisagens_7(feature, layer) {
             layer.on({
                 mouseout: function(e) {
@@ -730,23 +631,23 @@
             });
             var popupContent = '<table>\
                     <tr>\
-                        <th scope="row">nome</th>\
+                        <th scope="row">Nome UC</th>\
                         <td class="visible-with-data" id="nome">' + (feature.properties['nome'] !== null ? autolinker.link(String(feature.properties['nome']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <th scope="row">categoria</th>\
+                        <th scope="row">Categoria</th>\
                         <td class="visible-with-data" id="categoria">' + (feature.properties['categoria'] !== null ? autolinker.link(String(feature.properties['categoria']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <th scope="row">grupo</th>\
+                        <th scope="row">Grupo</th>\
                         <td class="visible-with-data" id="grupo">' + (feature.properties['grupo'] !== null ? autolinker.link(String(feature.properties['grupo']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <th scope="row">administra</th>\
+                        <th scope="row">Gestão</th>\
                         <td class="visible-with-data" id="administra">' + (feature.properties['administra'] !== null ? autolinker.link(String(feature.properties['administra']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <th scope="row">tipo_unida</th>\
+                        <th scope="row">Tipo UC</th>\
                         <td class="visible-with-data" id="tipo_unida">' + (feature.properties['tipo_unida'] !== null ? autolinker.link(String(feature.properties['tipo_unida']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                 </table>';
@@ -761,7 +662,7 @@
             return {
                 pane: 'pane_CategoriaseGruposdePaisagens_7',
                 opacity: 1,
-                color: 'rgba(191,191,191,1.0)',
+                color: 'rgba(255,255,255,1.0)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
@@ -786,7 +687,7 @@
         });
         bounds_group.addLayer(layer_CategoriaseGruposdePaisagens_7);
         map.addLayer(layer_CategoriaseGruposdePaisagens_7);
-        function pop_Trilhas_8(feature, layer) {
+        function pop_UCsndicedeDiversidadePaisagsticaPotencial_8(feature, layer) {
             layer.on({
                 mouseout: function(e) {
                     if (typeof layer.closePopup == 'function') {
@@ -801,8 +702,36 @@
             });
             var popupContent = '<table>\
                     <tr>\
-                        <th scope="row">comprimento</th>\
-                        <td class="visible-with-data" id="comprimento">' + (feature.properties['comprimento'] !== null ? autolinker.link(String(feature.properties['comprimento']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <th scope="row">Nome UC</th>\
+                        <td class="visible-with-data" id="nome">' + (feature.properties['nome'] !== null ? autolinker.link(String(feature.properties['nome']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Gestão</th>\
+                        <td class="visible-with-data" id="administra">' + (feature.properties['administra'] !== null ? autolinker.link(String(feature.properties['administra']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Tipo UC</th>\
+                        <td class="visible-with-data" id="tipo_unida">' + (feature.properties['tipo_unida'] !== null ? autolinker.link(String(feature.properties['tipo_unida']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Riqueza de Categorias</th>\
+                        <td class="visible-with-data" id="riqueza_cat">' + (feature.properties['riqueza_cat'] !== null ? autolinker.link(String(feature.properties['riqueza_cat']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Índice RC</th>\
+                        <td class="visible-with-data" id="RC">' + (feature.properties['RC'] !== null ? autolinker.link(String(feature.properties['RC']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Riqueza de Grupos</th>\
+                        <td class="visible-with-data" id="riqueza_grp">' + (feature.properties['riqueza_grp'] !== null ? autolinker.link(String(feature.properties['riqueza_grp']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Índice RG</th>\
+                        <td class="visible-with-data" id="RG">' + (feature.properties['RG'] !== null ? autolinker.link(String(feature.properties['RG']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Índice de Diversidade Paisagística Potencial (IDPP)</th>\
+                        <td class="visible-with-data" id="IDPP">' + (feature.properties['IDPP'] !== null ? autolinker.link(String(feature.properties['IDPP']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                 </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
@@ -812,46 +741,175 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_Trilhas_8_0() {
-            return {
-                pane: 'pane_Trilhas_8',
+        function style_UCsndicedeDiversidadePaisagsticaPotencial_8_0(feature) {
+            if (feature.properties['IDPP'] >= 0.625000 && feature.properties['IDPP'] <= 0.875000 ) {
+                return {
+                pane: 'pane_UCsndicedeDiversidadePaisagsticaPotencial_8',
                 opacity: 1,
-                color: 'rgba(217,217,217,1.0)',
+                color: 'rgba(251,180,185,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(251,180,185,0.5019607843137255)',
+                interactive: true,
+            }
+            }
+            if (feature.properties['IDPP'] >= 0.875000 && feature.properties['IDPP'] <= 1.416667 ) {
+                return {
+                pane: 'pane_UCsndicedeDiversidadePaisagsticaPotencial_8',
+                opacity: 1,
+                color: 'rgba(221,82,152,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(221,82,152,0.5019607843137255)',
+                interactive: true,
+            }
+            }
+            if (feature.properties['IDPP'] >= 1.416667 && feature.properties['IDPP'] <= 2.000000 ) {
+                return {
+                pane: 'pane_UCsndicedeDiversidadePaisagsticaPotencial_8',
+                opacity: 1,
+                color: 'rgba(122,1,119,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(122,1,119,0.5019607843137255)',
+                interactive: true,
+            }
+            }
+        }
+        map.createPane('pane_UCsndicedeDiversidadePaisagsticaPotencial_8');
+        map.getPane('pane_UCsndicedeDiversidadePaisagsticaPotencial_8').style.zIndex = 408;
+        map.getPane('pane_UCsndicedeDiversidadePaisagsticaPotencial_8').style['mix-blend-mode'] = 'normal';
+        var layer_UCsndicedeDiversidadePaisagsticaPotencial_8 = new L.geoJson(json_UCsndicedeDiversidadePaisagsticaPotencial_8, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_UCsndicedeDiversidadePaisagsticaPotencial_8',
+            layerName: 'layer_UCsndicedeDiversidadePaisagsticaPotencial_8',
+            pane: 'pane_UCsndicedeDiversidadePaisagsticaPotencial_8',
+            onEachFeature: pop_UCsndicedeDiversidadePaisagsticaPotencial_8,
+            style: style_UCsndicedeDiversidadePaisagsticaPotencial_8_0,
+        });
+        bounds_group.addLayer(layer_UCsndicedeDiversidadePaisagsticaPotencial_8);
+        map.addLayer(layer_UCsndicedeDiversidadePaisagsticaPotencial_8);
+        function pop_TrilhasElevaoAcumulada_9(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    if (typeof layer.closePopup == 'function') {
+                        layer.closePopup();
+                    } else {
+                        layer.eachLayer(function(feature){
+                            feature.closePopup()
+                        });
+                    }
+                },
+                mouseover: highlightFeature,
+            });
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['cat'] !== null ? autolinker.link(String(feature.properties['cat']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['nome'] !== null ? autolinker.link(String(feature.properties['nome']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['name'] !== null ? autolinker.link(String(feature.properties['name']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['cmt'] !== null ? autolinker.link(String(feature.properties['cmt']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['desc'] !== null ? autolinker.link(String(feature.properties['desc']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Tipo_MPF'] !== null ? autolinker.link(String(feature.properties['Tipo_MPF']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['nome_2'] !== null ? autolinker.link(String(feature.properties['nome_2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Comprimento</th>\
+                        <td class="visible-with-data" id="comprimento">' + (feature.properties['comprimento'] !== null ? autolinker.link(String(feature.properties['comprimento']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Ganho de Elevação (m)</th>\
+                        <td class="visible-with-data" id="climb">' + (feature.properties['climb'] !== null ? autolinker.link(String(feature.properties['climb']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Perda de elevação (m)</th>\
+                        <td class="visible-with-data" id="descent">' + (feature.properties['descent'] !== null ? autolinker.link(String(feature.properties['descent']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['minelev'] !== null ? autolinker.link(String(feature.properties['minelev']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['maxelev'] !== null ? autolinker.link(String(feature.properties['maxelev']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['tempo_h'] !== null ? autolinker.link(String(feature.properties['tempo_h']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_TrilhasElevaoAcumulada_9_0() {
+            return {
+                pane: 'pane_TrilhasElevaoAcumulada_9',
+                opacity: 1,
+                color: 'rgba(64,64,64,1.0)',
                 dashArray: '',
                 lineCap: 'round',
                 lineJoin: 'round',
-                weight: 1.0,
+                weight: 1,
                 fillOpacity: 0,
                 interactive: true,
             }
         }
-        map.createPane('pane_Trilhas_8');
-        map.getPane('pane_Trilhas_8').style.zIndex = 408;
-        map.getPane('pane_Trilhas_8').style['mix-blend-mode'] = 'normal';
-        var layer_Trilhas_8 = new L.geoJson(json_Trilhas_8, {
+        map.createPane('pane_TrilhasElevaoAcumulada_9');
+        map.getPane('pane_TrilhasElevaoAcumulada_9').style.zIndex = 409;
+        map.getPane('pane_TrilhasElevaoAcumulada_9').style['mix-blend-mode'] = 'normal';
+        var layer_TrilhasElevaoAcumulada_9 = new L.geoJson(json_TrilhasElevaoAcumulada_9, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_Trilhas_8',
-            layerName: 'layer_Trilhas_8',
-            pane: 'pane_Trilhas_8',
-            onEachFeature: pop_Trilhas_8,
-            style: style_Trilhas_8_0,
+            dataVar: 'json_TrilhasElevaoAcumulada_9',
+            layerName: 'layer_TrilhasElevaoAcumulada_9',
+            pane: 'pane_TrilhasElevaoAcumulada_9',
+            onEachFeature: pop_TrilhasElevaoAcumulada_9,
+            style: style_TrilhasElevaoAcumulada_9_0,
         });
-        bounds_group.addLayer(layer_Trilhas_8);
-        map.addLayer(layer_Trilhas_8);
+        bounds_group.addLayer(layer_TrilhasElevaoAcumulada_9);
+        map.addLayer(layer_TrilhasElevaoAcumulada_9);
         var overlaysTree = [
-            {label: '<img src="legend/Trilhas_8.png" /> Trilhas', layer: layer_Trilhas_8},
-        {label: '<b>IDPP</b>', collapsed: true, selectAllCheckbox: true, children: [
-            {label: '<img src="legend/CategoriaseGruposdePaisagens_7.png" /> Categorias e Grupos de Paisagens', layer: layer_CategoriaseGruposdePaisagens_7},
-            {label: 'UCs Índice de Diversidade Paisagística Potencial<br /><table><tr><td style="text-align: center;"><img src="legend/UCsndicedeDiversidadePaisagsticaPotencial_6_0630870.png" /></td><td>0,63 - 0,87</td></tr><tr><td style="text-align: center;"><img src="legend/UCsndicedeDiversidadePaisagsticaPotencial_6_0871421.png" /></td><td>0,87 - 1,42</td></tr><tr><td style="text-align: center;"><img src="legend/UCsndicedeDiversidadePaisagsticaPotencial_6_14222.png" /></td><td>1,42 - 2</td></tr></table>', layer: layer_UCsndicedeDiversidadePaisagsticaPotencial_6},]},
-        {label: '<b>IAV</b>', collapsed: true, selectAllCheckbox: true, children: [
-            {label: 'UCs Índice de Acessibilidade Visual<br /><table><tr><td style="text-align: center;"><img src="legend/UCsndicedeAcessibilidadeVisual_5_007680.png" /></td><td>0 - 0,768</td></tr><tr><td style="text-align: center;"><img src="legend/UCsndicedeAcessibilidadeVisual_5_076809131.png" /></td><td>0,768 - 0,913</td></tr><tr><td style="text-align: center;"><img src="legend/UCsndicedeAcessibilidadeVisual_5_091312.png" /></td><td>0,913 - 1</td></tr></table>', layer: layer_UCsndicedeAcessibilidadeVisual_5},]},
-        {label: '<b>IAF</b>', collapsed: true, selectAllCheckbox: true, children: [
-            {label: 'UCs Índice de Acessibilidade Física<br /><table><tr><td style="text-align: center;"><img src="legend/UCsndicedeAcessibilidadeFsica_4_00670.png" /></td><td>0 - 0,67</td></tr><tr><td style="text-align: center;"><img src="legend/UCsndicedeAcessibilidadeFsica_4_0670891.png" /></td><td>0,67 - 0,89</td></tr><tr><td style="text-align: center;"><img src="legend/UCsndicedeAcessibilidadeFsica_4_08912.png" /></td><td>0,89 - 1</td></tr></table>', layer: layer_UCsndicedeAcessibilidadeFsica_4},]},
-            {label: 'UCs Índice de Atratividade<br /><table><tr><td style="text-align: center;"><img src="legend/UCsndicedeAtratividade_3_00670.png" /></td><td>0 - 0,67</td></tr><tr><td style="text-align: center;"><img src="legend/UCsndicedeAtratividade_3_0670791.png" /></td><td>0,67 - 0,79</td></tr><tr><td style="text-align: center;"><img src="legend/UCsndicedeAtratividade_3_0790922.png" /></td><td>0,79 - 0,92</td></tr></table>', layer: layer_UCsndicedeAtratividade_3},
-            {label: '<img src="legend/UCs_2.png" /> UCs', layer: layer_UCs_2},
-            {label: '<img src="legend/IlhadeFlorianpolis_1.png" /> Ilha de Florianópolis', layer: layer_IlhadeFlorianpolis_1},
-            {label: "ESRI Satellite", layer: layer_ESRISatellite_0, radioGroup: 'bm' },]
+            {label: '<img src="legend/TrilhasElevaoAcumulada_9.png" /> Trilhas | Elevação Acumulada', layer: layer_TrilhasElevaoAcumulada_9},
+        {label: '<b>IDPP | Índice de Diversidade Paisagística Potencial</b>', collapsed: true, selectAllCheckbox: true, children: [
+            {label: 'UCs Índice de Diversidade Paisagística Potencial<br /><table><tr><td style="text-align: center;"><img src="legend/UCsndicedeDiversidadePaisagsticaPotencial_8_0630870.png" /></td><td>0,63 - 0,87</td></tr><tr><td style="text-align: center;"><img src="legend/UCsndicedeDiversidadePaisagsticaPotencial_8_0871421.png" /></td><td>0,87 - 1,42</td></tr><tr><td style="text-align: center;"><img src="legend/UCsndicedeDiversidadePaisagsticaPotencial_8_14222.png" /></td><td>1,42 - 2</td></tr></table>', layer: layer_UCsndicedeDiversidadePaisagsticaPotencial_8},
+            {label: '<img src="legend/CategoriaseGruposdePaisagens_7.png" /> Categorias e Grupos de Paisagens', layer: layer_CategoriaseGruposdePaisagens_7},]},
+        {label: '<b>IAV | Índice de Acessibilidade Visual</b>', collapsed: true, selectAllCheckbox: true, children: [
+            {label: 'UCs Índice de Acessibilidade Visual<br /><table><tr><td style="text-align: center;"><img src="legend/UCsndicedeAcessibilidadeVisual_6_007680.png" /></td><td>0 - 0,768</td></tr><tr><td style="text-align: center;"><img src="legend/UCsndicedeAcessibilidadeVisual_6_076809131.png" /></td><td>0,768 - 0,913</td></tr><tr><td style="text-align: center;"><img src="legend/UCsndicedeAcessibilidadeVisual_6_091312.png" /></td><td>0,913 - 1</td></tr></table>', layer: layer_UCsndicedeAcessibilidadeVisual_6},]},
+        {label: '<b>IAF | Índice de Acessibilidade Física</b>', collapsed: true, selectAllCheckbox: true, children: [
+            {label: 'UCs Índice de Acessibilidade Física<br /><table><tr><td style="text-align: center;"><img src="legend/UCsndicedeAcessibilidadeFsica_5_00670.png" /></td><td>0 - 0,67</td></tr><tr><td style="text-align: center;"><img src="legend/UCsndicedeAcessibilidadeFsica_5_0670891.png" /></td><td>0,67 - 0,89</td></tr><tr><td style="text-align: center;"><img src="legend/UCsndicedeAcessibilidadeFsica_5_08912.png" /></td><td>0,89 - 1</td></tr></table>', layer: layer_UCsndicedeAcessibilidadeFsica_5},]},
+            {label: 'UCs - IA | Índice de Atratividade<br /><table><tr><td style="text-align: center;"><img src="legend/UCsIAndicedeAtratividade_4_00670.png" /></td><td>0 - 0,67</td></tr><tr><td style="text-align: center;"><img src="legend/UCsIAndicedeAtratividade_4_0670791.png" /></td><td>0,67 - 0,79</td></tr><tr><td style="text-align: center;"><img src="legend/UCsIAndicedeAtratividade_4_0790922.png" /></td><td>0,79 - 0,92</td></tr></table>', layer: layer_UCsIAndicedeAtratividade_4},
+            {label: '<img src="legend/UCs_3.png" /> UCs', layer: layer_UCs_3},
+            {label: '<img src="legend/IlhadeFlorianpolis_2.png" /> Ilha de Florianópolis', layer: layer_IlhadeFlorianpolis_2},
+            {label: "ESRI Satellite", layer: layer_ESRISatellite_1, radioGroup: 'bm' },
+            {label: "OSM Standard", layer: layer_OSMStandard_0, radioGroup: 'bm' },]
         var lay = L.control.layers.tree(null, overlaysTree,{
             //namedToggle: true,
             //selectorBack: false,
@@ -863,15 +921,15 @@
         });
         lay.addTo(map);
         setBounds();
-        resetLabels([layer_UCsndicedeAtratividade_3,layer_UCsndicedeAcessibilidadeFsica_4,layer_UCsndicedeAcessibilidadeVisual_5,layer_UCsndicedeDiversidadePaisagsticaPotencial_6]);
+        resetLabels([layer_UCsIAndicedeAtratividade_4,layer_UCsndicedeAcessibilidadeFsica_5,layer_UCsndicedeAcessibilidadeVisual_6,layer_UCsndicedeDiversidadePaisagsticaPotencial_8]);
         map.on("zoomend", function(){
-            resetLabels([layer_UCsndicedeAtratividade_3,layer_UCsndicedeAcessibilidadeFsica_4,layer_UCsndicedeAcessibilidadeVisual_5,layer_UCsndicedeDiversidadePaisagsticaPotencial_6]);
+            resetLabels([layer_UCsIAndicedeAtratividade_4,layer_UCsndicedeAcessibilidadeFsica_5,layer_UCsndicedeAcessibilidadeVisual_6,layer_UCsndicedeDiversidadePaisagsticaPotencial_8]);
         });
         map.on("layeradd", function(){
-            resetLabels([layer_UCsndicedeAtratividade_3,layer_UCsndicedeAcessibilidadeFsica_4,layer_UCsndicedeAcessibilidadeVisual_5,layer_UCsndicedeDiversidadePaisagsticaPotencial_6]);
+            resetLabels([layer_UCsIAndicedeAtratividade_4,layer_UCsndicedeAcessibilidadeFsica_5,layer_UCsndicedeAcessibilidadeVisual_6,layer_UCsndicedeDiversidadePaisagsticaPotencial_8]);
         });
         map.on("layerremove", function(){
-            resetLabels([layer_UCsndicedeAtratividade_3,layer_UCsndicedeAcessibilidadeFsica_4,layer_UCsndicedeAcessibilidadeVisual_5,layer_UCsndicedeDiversidadePaisagsticaPotencial_6]);
+            resetLabels([layer_UCsIAndicedeAtratividade_4,layer_UCsndicedeAcessibilidadeFsica_5,layer_UCsndicedeAcessibilidadeVisual_6,layer_UCsndicedeDiversidadePaisagsticaPotencial_8]);
         });
         </script>        
         <script src="./custom_code/custom.js"></script>
