@@ -4,15 +4,15 @@
 
 **ODS:** 11. Tornar as cidades e os assentamentos humanos inclusivos, seguros, resilientes e sustentáveis
 
-**Meta relacionada:** 11.2 Até 2030, proporcionar o acesso a sistemas de transporte seguros, acessíveis, sustentáveis e a preço acessível para todos, melhorando a segurança rodoviária por meio da expansão dos transportes públicos, com especial atenção para as necessidades das pessoas em situação de vulnerabilidade, mulheres, crianças, pessoas com deficiência e idosos
+**Meta relacionada:** 11.2. Até 2030, proporcionar o acesso a sistemas de transporte seguros, acessíveis, sustentáveis e a preço acessível para todos, melhorando a segurança rodoviária por meio da expansão dos transportes públicos, com especial atenção para as necessidades das pessoas em situação de vulnerabilidade, mulheres, crianças, pessoas com deficiência e idosos
 
 **Área de estudo e período:** Município de Curitiba (domicílios, pontos de ônibus e áreas de ponderação), dados de 2022 e 2026
 
-**Mapa 1:** [Acesso a pontos de ônibus](https://labgeolivreufpr.github.io/sig_sdgs_2026/nome-da-pasta/ods11-transporte-publico/acesso-pontos)
+**Mapa 1:** [Acesso a pontos de ônibus](https://labgeolivreufpr.github.io/sig_sdgs_2026/ods11-transporte-publico/acesso-pontos)
 
-**Mapa 2:** [Oferta e demanda de ônibus](https://labgeolivreufpr.github.io/sig_sdgs_2026/nome-da-pasta/ods11-transporte-publico/oferta-demanda)
+**Mapa 2:** [Oferta e demanda de ônibus](https://labgeolivreufpr.github.io/sig_sdgs_2026/ods11-transporte-publico/oferta-demanda)
 
-**Mapa 3:** [Frequência de ônibus e renda](https://labgeolivreufpr.github.io/sig_sdgs_2026/nome-da-pasta/ods11-transporte-publico/frequencia-renda)
+**Mapa 3:** [Frequência de ônibus e renda](https://labgeolivreufpr.github.io/sig_sdgs_2026/ods11-transporte-publico/frequencia-renda)
 
 ## Pergunta e ligação com o ODS
 
@@ -24,15 +24,15 @@ As análises espaciais tiveram como objetivo espacializar o acesso ao transporte
 | --- | --- | --- | --- |
 | Malha viária | [OpenStreetMap](https://www.openstreetmap.org) | novembro de 2026 | Base de cálculo de rotas entre domicílios e pontos de ônibus |
 | Linhas, horários e pontos de ônibus | [URBS](https://dadosabertos.c3sl.ufpr.br/curitibaurbs/) | outubro de 2026 | Localização de pontos de parada e informações de linhas de ônibus |
-| Endereços de domicílios | [IBGE](https://www.ibge.gov.br/estatisticas/sociais/populacao/22827-censo-demografico-2022.html?edicao=40121) | agosto de 2022 | Localização de domicílios para estimativas de distância e alocação |
-| Renda e deslocamentos para trabalho | [IBGE](https://www.ibge.gov.br/estatisticas/sociais/populacao/22827-censo-demografico-2022.html?edicao=47840) | agosto de 2022 | Dados em área de ponderação para estimativa de renda e quantidade de usuários |
+| Endereços de domicílios | [IBGE - CNEFE](https://www.ibge.gov.br/estatisticas/sociais/populacao/22827-censo-demografico-2022.html?edicao=40121) | agosto de 2022 | Localização de domicílios para estimativas de distância e alocação |
+| Renda e deslocamentos para trabalho | [IBGE - Censo 2022](https://www.ibge.gov.br/estatisticas/sociais/populacao/22827-censo-demografico-2022.html?edicao=47840) | agosto de 2022 | Dados em área de ponderação para estimativa de renda e quantidade de usuários |
 
 ## Métodos e resultados
 
 ### Análise 1 · Acesso a pontos de ônibus
 
-- **Método e parâmetros:** Conversão da tabela de pontos para dado geoespacial, filtro de linhas de ônibus comuns, conversão da tabela de endereços para dado geoespacial, filtro de domicílios particulares, cálculo de distância em rede entre pontos e domicílios, seleção de domicílios com distâncias maiores que 300 e 500, densidade de kernel com raio 400 m, composição de cores. *Os produtos de uma análise foram reutilizados nas demais.
-- **Resultado e leitura do mapa:** O mapa de calor representa a densidade de domicílios em que há uma distância elevada até um ponto de ônibus, em amarelo aqueles entre 300 e 500 m, em vermelho aqueles com mais 500 m. Uma densidade maior de domicílios pode ser interpretada como a falta de pontos de parada no entorno daquele local.
+- **Método e parâmetros:** Conversão da tabela de pontos para dado geoespacial, filtro de linhas de ônibus comuns, conversão da tabela de endereços para dado geoespacial, filtro de domicílios particulares, cálculo de distância em rede entre pontos e domicílios, seleção de domicílios com distâncias maiores que 300 e 500, geração de grade hexagonal de 500 m, contabilização de domicílios pela distância. *Os produtos de uma análise foram reutilizados nas demais.
+- **Resultado e leitura do mapa:** O mapa de grade hexagonal representa a concentração de domicílios em que há uma distância elevada até um ponto de ônibus, em amarelo aqueles entre 300 e 500 m, em vermelho aqueles com mais 500 m (com prioridade sobre os amarelos). Um hexágono com cor mais intensa pode ser interpretado como um local onde faltam pontos de parada.
 
 ### Análise 2 · Oferta e demanda de ônibus
 
@@ -50,7 +50,7 @@ Todas as análises são estimativas com base no nível de detalhe dos dados (agr
 
 ## Produtos e créditos
 
-Mapas interativos: [1](https://labgeolivreufpr.github.io/sig_sdgs_2026/nome-da-pasta/ods11-transporte-publico/acesso-pontos), [2](https://labgeolivreufpr.github.io/sig_sdgs_2026/nome-da-pasta/ods11-transporte-publico/oferta-demanda), [3](https://labgeolivreufpr.github.io/sig_sdgs_2026/nome-da-pasta/ods11-transporte-publico/frequencia-renda)
+Mapas interativos: [1](https://labgeolivreufpr.github.io/sig_sdgs_2026/ods11-transporte-publico/acesso-pontos), [2](https://labgeolivreufpr.github.io/sig_sdgs_2026/ods11-transporte-publico/oferta-demanda), [3](https://labgeolivreufpr.github.io/sig_sdgs_2026/ods11-transporte-publico/frequencia-renda)
 
 Mapas em A4: [1](https://github.com/LabgeolivreUFPR/sig_sdgs_2026/blob/main/ods11-transporte-publico/A4-acesso-pontos.pdf), [2](https://github.com/LabgeolivreUFPR/sig_sdgs_2026/blob/main/ods11-transporte-publico/A4-oferta-demanda.pdf), [3](https://github.com/LabgeolivreUFPR/sig_sdgs_2026/blob/main/ods11-transporte-publico/A4-frequencia-renda.pdf)
 
