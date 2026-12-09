@@ -105,7 +105,7 @@ Para unir esses dados à camada das unidades de conservação, foi realizada uma
 
 
 <p align="center">
-  <img src="fluxos/analise_1.png" alt="Fluxograma da Análise 1" height="200">
+  <img src="fluxos/analise_1.png" alt="Fluxograma da Análise 1" height="300">
 </p>
 
 **Resultado e leitura do mapa**
@@ -136,7 +136,7 @@ Para fins de representação cartográfica, os valores do IAV foram classificado
 
 
 <p align="center">
-  <img src="fluxos/analise_2.png" alt="Fluxograma da Análise 2" height="200">
+  <img src="fluxos/analise_2.png" alt="Fluxograma da Análise 2" height="300">
 </p>
 
 **Resultado e leitura do mapa**
@@ -199,7 +199,7 @@ Optou-se por não normalizar o resultado obtido a partir da área das unidades, 
 
 
 <p align="center">
-  <img src="fluxos/analise_3.png" alt="Fluxograma da Análise 3" height="200">
+  <img src="fluxos/analise_3.png" alt="Fluxograma da Análise 3" height="300">
 </p>
 
 **Resultado e leitura do mapa**
@@ -233,7 +233,7 @@ IA = (("IDDP" / 2) \* 0.4) + ("IAV" \* 0.4) + ("IAF" \* 0.2)
 Para fins de representação cartográfica, os valores do IAF foram classificados pelo método dos quartis, agrupados em três classes.
 
 <p align="center">
-  <img src="fluxos/analise_sintese.png" alt="Fluxograma da Análise Síntese" height="200">
+  <img src="fluxos/analise_sintese.png" alt="Fluxograma da Análise Síntese" height="300">
 </p>
 
 **Resultado e leitura do mapa**
