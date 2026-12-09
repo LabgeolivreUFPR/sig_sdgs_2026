@@ -104,7 +104,9 @@ A riqueza de grupos foi normalizada pela expressão: RG = riqueza\_grp / 4, em q
 Para unir esses dados à camada das unidades de conservação, foi realizada uma União de Atributos pelo Valor de Campo, a partir do atributo contendo o nome das unidades de conservação. Com as UCs com as informações estatísticas, o passo final foi a criação do Índice de Diversidade Paisagística Potencial (IDPP), através da soma dos campos "RC" e "RG". Para fins de representação cartográfica, os valores do IDPP foram classificados pelo método dos quartis, agrupados em três classes.
 
 
-![Fluxograma da Análise 1](fluxos/analise_1.png)
+<p align="center">
+  <img src="fluxos/analise_1.png" alt="Fluxograma da Análise 1" height="200">
+</p>
 
 **Resultado e leitura do mapa**
 
@@ -133,7 +135,9 @@ IAV = 1 - (("mean" - menor "mean")/(maior "mean" - menor "mean"))
 Para fins de representação cartográfica, os valores do IAV foram classificados pelo método dos quartis, agrupados em três classes.
 
 
-![Fluxograma da Análise 1](fluxos/analise_2.png)
+<p align="center">
+  <img src="fluxos/analise_2.png" alt="Fluxograma da Análise 2" height="200">
+</p>
 
 **Resultado e leitura do mapa**
 
@@ -194,7 +198,9 @@ Para fins de representação cartográfica, os valores do IAF foram classificado
 Optou-se por não normalizar o resultado obtido a partir da área das unidades, para que o resultado final representasse efetivamente a classificação de unidades em relação ao tempo real de visitação completa. Apesar de o resultado privilegiar as UCs com menor dimensão, entende-se que elas realmente configuram os objetos mais atrativos, no âmbito da acessibilidade física, para a visitação.
 
 
-![Fluxograma da Análise 1](fluxos/analise_3.png)
+<p align="center">
+  <img src="fluxos/analise_3.png" alt="Fluxograma da Análise 3" height="200">
+</p>
 
 **Resultado e leitura do mapa**
 
@@ -226,8 +232,9 @@ IA = (("IDDP" / 2) \* 0.4) + ("IAV" \* 0.4) + ("IAF" \* 0.2)
 
 Para fins de representação cartográfica, os valores do IAF foram classificados pelo método dos quartis, agrupados em três classes.
 
-
-![Fluxograma da Análise 1](fluxos/analise_sintese.png)
+<p align="center">
+  <img src="fluxos/analise_sintese.png" alt="Fluxograma da Análise Síntese" height="200">
+</p>
 
 **Resultado e leitura do mapa**
 
