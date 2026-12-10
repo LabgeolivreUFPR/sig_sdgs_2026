@@ -36,16 +36,16 @@
         <script src="js/labelgun.min.js"></script>
         <script src="js/labels.js"></script>
         <script src="js/leaflet.photon.js"></script>
-        <script src="data/mapa_clusters_indice_socioeconomico_0.js"></script>
-        <script src="data/indices_socioeconomicos_alunos_1.js"></script>
-        <script src="data/abandono_escolar_ensino_medio_2.js"></script>
-        <script src="data/abandonos_por_escola_3.js"></script>
-        <script src="data/DIVISA_DE_BAIRROS_4.js"></script>
-        <script src="data/DIVISA_DE_REGIONAIS_5.js"></script>
+        <script src="data/MapadeClustersdosndicesSocioeconmicosmdiosdosalunosponderadoporbairro2023_1.js"></script>
+        <script src="data/ndicesocioeconmicomdiodosalunosponderadoporbairro2023_2.js"></script>
+        <script src="data/TaxadeAbandononoEnsinoMdioporbairroem2023_3.js"></script>
+        <script src="data/TotaldeAlunosqueabandonaramoEnsinoMdioporescola2023_4.js"></script>
+        <script src="data/DivisadeBairrosdeCuritibaIPPUC_5.js"></script>
+        <script src="data/DivisadeRegionaisdeCuritibaIPPUC_6.js"></script>
         <script>
         var map = L.map('map', {
             zoomControl:false, maxZoom:28, minZoom:1
-        }).fitBounds([[-25.65306997047712,-49.52557766173772],[-25.335004932705996,-49.07356520331185]]);
+        }).fitBounds([[-25.656252277850914,-49.49347111716995],[-25.33783070390921,-49.02157637456862]]);
         var hash = new L.Hash(map);
         map.attributionControl.setPrefix('<a href="https://github.com/qgis2web/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
         var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
@@ -127,7 +127,20 @@
         var bounds_group = new L.featureGroup([]);
         function setBounds() {
         }
-        function pop_mapa_clusters_indice_socioeconomico_0(feature, layer) {
+        map.createPane('pane_OSMStandard_0');
+        map.getPane('pane_OSMStandard_0').style.zIndex = 400;
+        var layer_OSMStandard_0 = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            pane: 'pane_OSMStandard_0',
+            opacity: 1.0,
+            attribution: '<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors, CC-BY-SA</a>',
+            minZoom: 1,
+            maxZoom: 28,
+            minNativeZoom: 0,
+            maxNativeZoom: 19
+        });
+        layer_OSMStandard_0;
+        map.addLayer(layer_OSMStandard_0);
+        function pop_MapadeClustersdosndicesSocioeconmicosmdiosdosalunosponderadoporbairro2023_1(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
                         <th scope="row">fid</th>\
@@ -192,11 +205,11 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_mapa_clusters_indice_socioeconomico_0_0(feature) {
+        function style_MapadeClustersdosndicesSocioeconmicosmdiosdosalunosponderadoporbairro2023_1_0(feature) {
             switch(String(feature.properties['LISA_CL'])) {
                 case '0':
                     return {
-                pane: 'pane_mapa_clusters_indice_socioeconomico_0',
+                pane: 'pane_MapadeClustersdosndicesSocioeconmicosmdiosdosalunosponderadoporbairro2023_1',
                 opacity: 1,
                 color: 'rgba(35,35,35,1.0)',
                 dashArray: '',
@@ -211,7 +224,7 @@
                     break;
                 case '1':
                     return {
-                pane: 'pane_mapa_clusters_indice_socioeconomico_0',
+                pane: 'pane_MapadeClustersdosndicesSocioeconmicosmdiosdosalunosponderadoporbairro2023_1',
                 opacity: 1,
                 color: 'rgba(35,35,35,1.0)',
                 dashArray: '',
@@ -226,7 +239,7 @@
                     break;
                 case '2':
                     return {
-                pane: 'pane_mapa_clusters_indice_socioeconomico_0',
+                pane: 'pane_MapadeClustersdosndicesSocioeconmicosmdiosdosalunosponderadoporbairro2023_1',
                 opacity: 1,
                 color: 'rgba(35,35,35,1.0)',
                 dashArray: '',
@@ -241,7 +254,7 @@
                     break;
                 case '3':
                     return {
-                pane: 'pane_mapa_clusters_indice_socioeconomico_0',
+                pane: 'pane_MapadeClustersdosndicesSocioeconmicosmdiosdosalunosponderadoporbairro2023_1',
                 opacity: 1,
                 color: 'rgba(35,35,35,1.0)',
                 dashArray: '',
@@ -256,7 +269,7 @@
                     break;
                 case '4':
                     return {
-                pane: 'pane_mapa_clusters_indice_socioeconomico_0',
+                pane: 'pane_MapadeClustersdosndicesSocioeconmicosmdiosdosalunosponderadoporbairro2023_1',
                 opacity: 1,
                 color: 'rgba(35,35,35,1.0)',
                 dashArray: '',
@@ -271,21 +284,21 @@
                     break;
             }
         }
-        map.createPane('pane_mapa_clusters_indice_socioeconomico_0');
-        map.getPane('pane_mapa_clusters_indice_socioeconomico_0').style.zIndex = 400;
-        map.getPane('pane_mapa_clusters_indice_socioeconomico_0').style['mix-blend-mode'] = 'normal';
-        var layer_mapa_clusters_indice_socioeconomico_0 = new L.geoJson(json_mapa_clusters_indice_socioeconomico_0, {
+        map.createPane('pane_MapadeClustersdosndicesSocioeconmicosmdiosdosalunosponderadoporbairro2023_1');
+        map.getPane('pane_MapadeClustersdosndicesSocioeconmicosmdiosdosalunosponderadoporbairro2023_1').style.zIndex = 401;
+        map.getPane('pane_MapadeClustersdosndicesSocioeconmicosmdiosdosalunosponderadoporbairro2023_1').style['mix-blend-mode'] = 'normal';
+        var layer_MapadeClustersdosndicesSocioeconmicosmdiosdosalunosponderadoporbairro2023_1 = new L.geoJson(json_MapadeClustersdosndicesSocioeconmicosmdiosdosalunosponderadoporbairro2023_1, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_mapa_clusters_indice_socioeconomico_0',
-            layerName: 'layer_mapa_clusters_indice_socioeconomico_0',
-            pane: 'pane_mapa_clusters_indice_socioeconomico_0',
-            onEachFeature: pop_mapa_clusters_indice_socioeconomico_0,
-            style: style_mapa_clusters_indice_socioeconomico_0_0,
+            dataVar: 'json_MapadeClustersdosndicesSocioeconmicosmdiosdosalunosponderadoporbairro2023_1',
+            layerName: 'layer_MapadeClustersdosndicesSocioeconmicosmdiosdosalunosponderadoporbairro2023_1',
+            pane: 'pane_MapadeClustersdosndicesSocioeconmicosmdiosdosalunosponderadoporbairro2023_1',
+            onEachFeature: pop_MapadeClustersdosndicesSocioeconmicosmdiosdosalunosponderadoporbairro2023_1,
+            style: style_MapadeClustersdosndicesSocioeconmicosmdiosdosalunosponderadoporbairro2023_1_0,
         });
-        bounds_group.addLayer(layer_mapa_clusters_indice_socioeconomico_0);
-        map.addLayer(layer_mapa_clusters_indice_socioeconomico_0);
-        function pop_indices_socioeconomicos_alunos_1(feature, layer) {
+        bounds_group.addLayer(layer_MapadeClustersdosndicesSocioeconmicosmdiosdosalunosponderadoporbairro2023_1);
+        map.addLayer(layer_MapadeClustersdosndicesSocioeconmicosmdiosdosalunosponderadoporbairro2023_1);
+        function pop_ndicesocioeconmicomdiodosalunosponderadoporbairro2023_2(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -339,15 +352,15 @@
 			});
 			layer.bindPopup(content, { maxHeight: 400 });
         }
-        function style_indices_socioeconomicos_alunos_1_0(feature) {
+        function style_ndicesocioeconmicomdiodosalunosponderadoporbairro2023_2_0(feature) {
             var context = {
                 feature: feature,
                 variables: {}
             };
             // Start of if blocks and style check logic
-            if (exp_indices_socioeconomicos_alunos_1rule0_eval_expression(context)) {
+            if (exp_ndicesocioeconmicomdiodosalunosponderadoporbairro2023_2rule0_eval_expression(context)) {
                   return {
-                pane: 'pane_indices_socioeconomicos_alunos_1',
+                pane: 'pane_ndicesocioeconmicomdiodosalunosponderadoporbairro2023_2',
                 opacity: 1,
                 color: 'rgba(163,163,163,1.0)',
                 dashArray: '',
@@ -356,28 +369,13 @@
                 weight: 1, 
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(224,224,224,1.0)',
+                fillColor: 'rgba(186,186,186,1.0)',
                 interactive: true,
             };
                 }
-                else if (exp_indices_socioeconomicos_alunos_1rule1_eval_expression(context)) {
+                else if (exp_ndicesocioeconmicomdiodosalunosponderadoporbairro2023_2rule1_eval_expression(context)) {
                   return {
-                pane: 'pane_indices_socioeconomicos_alunos_1',
-                opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(236,244,233,1.0)',
-                interactive: true,
-            };
-                }
-                else if (exp_indices_socioeconomicos_alunos_1rule2_eval_expression(context)) {
-                  return {
-                pane: 'pane_indices_socioeconomicos_alunos_1',
+                pane: 'pane_ndicesocioeconmicomdiodosalunosponderadoporbairro2023_2',
                 opacity: 1,
                 color: 'rgba(35,35,35,1.0)',
                 dashArray: '',
@@ -390,9 +388,9 @@
                 interactive: true,
             };
                 }
-                else if (exp_indices_socioeconomicos_alunos_1rule3_eval_expression(context)) {
+                else if (exp_ndicesocioeconmicomdiodosalunosponderadoporbairro2023_2rule2_eval_expression(context)) {
                   return {
-                pane: 'pane_indices_socioeconomicos_alunos_1',
+                pane: 'pane_ndicesocioeconmicomdiodosalunosponderadoporbairro2023_2',
                 opacity: 1,
                 color: 'rgba(35,35,35,1.0)',
                 dashArray: '',
@@ -405,9 +403,9 @@
                 interactive: true,
             };
                 }
-                else if (exp_indices_socioeconomicos_alunos_1rule4_eval_expression(context)) {
+                else if (exp_ndicesocioeconmicomdiodosalunosponderadoporbairro2023_2rule3_eval_expression(context)) {
                   return {
-                pane: 'pane_indices_socioeconomicos_alunos_1',
+                pane: 'pane_ndicesocioeconmicomdiodosalunosponderadoporbairro2023_2',
                 opacity: 1,
                 color: 'rgba(35,35,35,1.0)',
                 dashArray: '',
@@ -420,9 +418,9 @@
                 interactive: true,
             };
                 }
-                else if (exp_indices_socioeconomicos_alunos_1rule5_eval_expression(context)) {
+                else if (exp_ndicesocioeconmicomdiodosalunosponderadoporbairro2023_2rule4_eval_expression(context)) {
                   return {
-                pane: 'pane_indices_socioeconomicos_alunos_1',
+                pane: 'pane_ndicesocioeconmicomdiodosalunosponderadoporbairro2023_2',
                 opacity: 1,
                 color: 'rgba(35,35,35,1.0)',
                 dashArray: '',
@@ -439,21 +437,21 @@
                 return {fill: false, stroke: false};
             }
         }
-        map.createPane('pane_indices_socioeconomicos_alunos_1');
-        map.getPane('pane_indices_socioeconomicos_alunos_1').style.zIndex = 401;
-        map.getPane('pane_indices_socioeconomicos_alunos_1').style['mix-blend-mode'] = 'normal';
-        var layer_indices_socioeconomicos_alunos_1 = new L.geoJson(json_indices_socioeconomicos_alunos_1, {
+        map.createPane('pane_ndicesocioeconmicomdiodosalunosponderadoporbairro2023_2');
+        map.getPane('pane_ndicesocioeconmicomdiodosalunosponderadoporbairro2023_2').style.zIndex = 402;
+        map.getPane('pane_ndicesocioeconmicomdiodosalunosponderadoporbairro2023_2').style['mix-blend-mode'] = 'normal';
+        var layer_ndicesocioeconmicomdiodosalunosponderadoporbairro2023_2 = new L.geoJson(json_ndicesocioeconmicomdiodosalunosponderadoporbairro2023_2, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_indices_socioeconomicos_alunos_1',
-            layerName: 'layer_indices_socioeconomicos_alunos_1',
-            pane: 'pane_indices_socioeconomicos_alunos_1',
-            onEachFeature: pop_indices_socioeconomicos_alunos_1,
-            style: style_indices_socioeconomicos_alunos_1_0,
+            dataVar: 'json_ndicesocioeconmicomdiodosalunosponderadoporbairro2023_2',
+            layerName: 'layer_ndicesocioeconmicomdiodosalunosponderadoporbairro2023_2',
+            pane: 'pane_ndicesocioeconmicomdiodosalunosponderadoporbairro2023_2',
+            onEachFeature: pop_ndicesocioeconmicomdiodosalunosponderadoporbairro2023_2,
+            style: style_ndicesocioeconmicomdiodosalunosponderadoporbairro2023_2_0,
         });
-        bounds_group.addLayer(layer_indices_socioeconomicos_alunos_1);
-        map.addLayer(layer_indices_socioeconomicos_alunos_1);
-        function pop_abandono_escolar_ensino_medio_2(feature, layer) {
+        bounds_group.addLayer(layer_ndicesocioeconmicomdiodosalunosponderadoporbairro2023_2);
+        map.addLayer(layer_ndicesocioeconmicomdiodosalunosponderadoporbairro2023_2);
+        function pop_TaxadeAbandononoEnsinoMdioporbairroem2023_3(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -507,30 +505,30 @@
 			});
 			layer.bindPopup(content, { maxHeight: 400 });
         }
-        function style_abandono_escolar_ensino_medio_2_0(feature) {
+        function style_TaxadeAbandononoEnsinoMdioporbairroem2023_3_0(feature) {
             var context = {
                 feature: feature,
                 variables: {}
             };
             // Start of if blocks and style check logic
-            if (exp_abandono_escolar_ensino_medio_2rule0_eval_expression(context)) {
+            if (exp_TaxadeAbandononoEnsinoMdioporbairroem2023_3rule0_eval_expression(context)) {
                   return {
-                pane: 'pane_abandono_escolar_ensino_medio_2',
+                pane: 'pane_TaxadeAbandononoEnsinoMdioporbairroem2023_3',
                 opacity: 1,
-                color: 'rgba(163,163,163,1.0)',
+                color: 'rgba(35,35,35,1.0)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
                 weight: 1, 
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(224,224,224,1.0)',
+                fillColor: 'rgba(186,186,186,1.0)',
                 interactive: true,
             };
                 }
-                else if (exp_abandono_escolar_ensino_medio_2rule1_eval_expression(context)) {
+                else if (exp_TaxadeAbandononoEnsinoMdioporbairroem2023_3rule1_eval_expression(context)) {
                   return {
-                pane: 'pane_abandono_escolar_ensino_medio_2',
+                pane: 'pane_TaxadeAbandononoEnsinoMdioporbairroem2023_3',
                 opacity: 1,
                 color: 'rgba(163,163,163,1.0)',
                 dashArray: '',
@@ -539,13 +537,13 @@
                 weight: 1, 
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(255,241,245,1.0)',
+                fillColor: 'rgba(238,237,246,1.0)',
                 interactive: true,
             };
                 }
-                else if (exp_abandono_escolar_ensino_medio_2rule2_eval_expression(context)) {
+                else if (exp_TaxadeAbandononoEnsinoMdioporbairroem2023_3rule2_eval_expression(context)) {
                   return {
-                pane: 'pane_abandono_escolar_ensino_medio_2',
+                pane: 'pane_TaxadeAbandononoEnsinoMdioporbairroem2023_3',
                 opacity: 1,
                 color: 'rgba(163,163,163,1.0)',
                 dashArray: '',
@@ -554,13 +552,13 @@
                 weight: 1, 
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(241,208,218,1.0)',
+                fillColor: 'rgba(200,200,225,1.0)',
                 interactive: true,
             };
                 }
-                else if (exp_abandono_escolar_ensino_medio_2rule3_eval_expression(context)) {
+                else if (exp_TaxadeAbandononoEnsinoMdioporbairroem2023_3rule3_eval_expression(context)) {
                   return {
-                pane: 'pane_abandono_escolar_ensino_medio_2',
+                pane: 'pane_TaxadeAbandononoEnsinoMdioporbairroem2023_3',
                 opacity: 1,
                 color: 'rgba(163,163,163,1.0)',
                 dashArray: '',
@@ -569,13 +567,13 @@
                 weight: 1, 
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(227,160,182,1.0)',
+                fillColor: 'rgba(163,159,203,1.0)',
                 interactive: true,
             };
                 }
-                else if (exp_abandono_escolar_ensino_medio_2rule4_eval_expression(context)) {
+                else if (exp_TaxadeAbandononoEnsinoMdioporbairroem2023_3rule4_eval_expression(context)) {
                   return {
-                pane: 'pane_abandono_escolar_ensino_medio_2',
+                pane: 'pane_TaxadeAbandononoEnsinoMdioporbairroem2023_3',
                 opacity: 1,
                 color: 'rgba(163,163,163,1.0)',
                 dashArray: '',
@@ -584,13 +582,13 @@
                 weight: 1, 
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(212,113,145,1.0)',
+                fillColor: 'rgba(106,81,163,1.0)',
                 interactive: true,
             };
                 }
-                else if (exp_abandono_escolar_ensino_medio_2rule5_eval_expression(context)) {
+                else if (exp_TaxadeAbandononoEnsinoMdioporbairroem2023_3rule5_eval_expression(context)) {
                   return {
-                pane: 'pane_abandono_escolar_ensino_medio_2',
+                pane: 'pane_TaxadeAbandononoEnsinoMdioporbairroem2023_3',
                 opacity: 1,
                 color: 'rgba(163,163,163,1.0)',
                 dashArray: '',
@@ -599,7 +597,7 @@
                 weight: 1, 
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(198,65,109,1.0)',
+                fillColor: 'rgba(63,0,125,1.0)',
                 interactive: true,
             };
                 }
@@ -607,21 +605,21 @@
                 return {fill: false, stroke: false};
             }
         }
-        map.createPane('pane_abandono_escolar_ensino_medio_2');
-        map.getPane('pane_abandono_escolar_ensino_medio_2').style.zIndex = 402;
-        map.getPane('pane_abandono_escolar_ensino_medio_2').style['mix-blend-mode'] = 'normal';
-        var layer_abandono_escolar_ensino_medio_2 = new L.geoJson(json_abandono_escolar_ensino_medio_2, {
+        map.createPane('pane_TaxadeAbandononoEnsinoMdioporbairroem2023_3');
+        map.getPane('pane_TaxadeAbandononoEnsinoMdioporbairroem2023_3').style.zIndex = 403;
+        map.getPane('pane_TaxadeAbandononoEnsinoMdioporbairroem2023_3').style['mix-blend-mode'] = 'normal';
+        var layer_TaxadeAbandononoEnsinoMdioporbairroem2023_3 = new L.geoJson(json_TaxadeAbandononoEnsinoMdioporbairroem2023_3, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_abandono_escolar_ensino_medio_2',
-            layerName: 'layer_abandono_escolar_ensino_medio_2',
-            pane: 'pane_abandono_escolar_ensino_medio_2',
-            onEachFeature: pop_abandono_escolar_ensino_medio_2,
-            style: style_abandono_escolar_ensino_medio_2_0,
+            dataVar: 'json_TaxadeAbandononoEnsinoMdioporbairroem2023_3',
+            layerName: 'layer_TaxadeAbandononoEnsinoMdioporbairroem2023_3',
+            pane: 'pane_TaxadeAbandononoEnsinoMdioporbairroem2023_3',
+            onEachFeature: pop_TaxadeAbandononoEnsinoMdioporbairroem2023_3,
+            style: style_TaxadeAbandononoEnsinoMdioporbairroem2023_3_0,
         });
-        bounds_group.addLayer(layer_abandono_escolar_ensino_medio_2);
-        map.addLayer(layer_abandono_escolar_ensino_medio_2);
-        function pop_abandonos_por_escola_3(feature, layer) {
+        bounds_group.addLayer(layer_TaxadeAbandononoEnsinoMdioporbairroem2023_3);
+        map.addLayer(layer_TaxadeAbandononoEnsinoMdioporbairroem2023_3);
+        function pop_TotaldeAlunosqueabandonaramoEnsinoMdioporescola2023_4(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -694,109 +692,109 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_abandonos_por_escola_3_0(feature) {
+        function style_TotaldeAlunosqueabandonaramoEnsinoMdioporescola2023_4_0(feature) {
             if (feature.properties['QT_ABANDONO_MED_INTEIRO'] >= 0.000000 && feature.properties['QT_ABANDONO_MED_INTEIRO'] <= 0.000000 ) {
                 return {
-                pane: 'pane_abandonos_por_escola_3',
+                pane: 'pane_TotaldeAlunosqueabandonaramoEnsinoMdioporescola2023_4',
                 radius: 2.0,
                 opacity: 1,
-                color: 'rgba(35,35,35,0.75)',
+                color: 'rgba(69,33,65,0.75)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 1,
+                weight: 2.0,
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(69,33,47,0.75)',
+                fillColor: 'rgba(69,33,65,0.2264705882352941)',
                 interactive: true,
             }
             }
             if (feature.properties['QT_ABANDONO_MED_INTEIRO'] >= 0.000000 && feature.properties['QT_ABANDONO_MED_INTEIRO'] <= 2.000000 ) {
                 return {
-                pane: 'pane_abandonos_por_escola_3',
+                pane: 'pane_TotaldeAlunosqueabandonaramoEnsinoMdioporescola2023_4',
                 radius: 5.5,
                 opacity: 1,
-                color: 'rgba(35,35,35,0.75)',
+                color: 'rgba(69,33,65,0.75)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 1,
+                weight: 2.0,
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(69,33,47,0.75)',
+                fillColor: 'rgba(69,33,65,0.2264705882352941)',
                 interactive: true,
             }
             }
             if (feature.properties['QT_ABANDONO_MED_INTEIRO'] >= 2.000000 && feature.properties['QT_ABANDONO_MED_INTEIRO'] <= 6.000000 ) {
                 return {
-                pane: 'pane_abandonos_por_escola_3',
+                pane: 'pane_TotaldeAlunosqueabandonaramoEnsinoMdioporescola2023_4',
                 radius: 9.0,
                 opacity: 1,
-                color: 'rgba(35,35,35,0.75)',
+                color: 'rgba(69,33,65,0.75)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 1,
+                weight: 2.0,
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(69,33,47,0.75)',
+                fillColor: 'rgba(69,33,65,0.2264705882352941)',
                 interactive: true,
             }
             }
             if (feature.properties['QT_ABANDONO_MED_INTEIRO'] >= 6.000000 && feature.properties['QT_ABANDONO_MED_INTEIRO'] <= 13.000000 ) {
                 return {
-                pane: 'pane_abandonos_por_escola_3',
+                pane: 'pane_TotaldeAlunosqueabandonaramoEnsinoMdioporescola2023_4',
                 radius: 12.5,
                 opacity: 1,
-                color: 'rgba(35,35,35,0.75)',
+                color: 'rgba(69,33,65,0.75)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 1,
+                weight: 2.0,
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(69,33,47,0.75)',
+                fillColor: 'rgba(69,33,65,0.2264705882352941)',
                 interactive: true,
             }
             }
             if (feature.properties['QT_ABANDONO_MED_INTEIRO'] >= 13.000000 && feature.properties['QT_ABANDONO_MED_INTEIRO'] <= 21.000000 ) {
                 return {
-                pane: 'pane_abandonos_por_escola_3',
+                pane: 'pane_TotaldeAlunosqueabandonaramoEnsinoMdioporescola2023_4',
                 radius: 16.0,
                 opacity: 1,
-                color: 'rgba(35,35,35,0.75)',
+                color: 'rgba(69,33,65,0.75)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 1,
+                weight: 2.0,
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(69,33,47,0.75)',
+                fillColor: 'rgba(69,33,65,0.2264705882352941)',
                 interactive: true,
             }
             }
         }
-        map.createPane('pane_abandonos_por_escola_3');
-        map.getPane('pane_abandonos_por_escola_3').style.zIndex = 403;
-        map.getPane('pane_abandonos_por_escola_3').style['mix-blend-mode'] = 'normal';
-        var layer_abandonos_por_escola_3 = new L.geoJson(json_abandonos_por_escola_3, {
+        map.createPane('pane_TotaldeAlunosqueabandonaramoEnsinoMdioporescola2023_4');
+        map.getPane('pane_TotaldeAlunosqueabandonaramoEnsinoMdioporescola2023_4').style.zIndex = 404;
+        map.getPane('pane_TotaldeAlunosqueabandonaramoEnsinoMdioporescola2023_4').style['mix-blend-mode'] = 'multiply';
+        var layer_TotaldeAlunosqueabandonaramoEnsinoMdioporescola2023_4 = new L.geoJson(json_TotaldeAlunosqueabandonaramoEnsinoMdioporescola2023_4, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_abandonos_por_escola_3',
-            layerName: 'layer_abandonos_por_escola_3',
-            pane: 'pane_abandonos_por_escola_3',
-            onEachFeature: pop_abandonos_por_escola_3,
+            dataVar: 'json_TotaldeAlunosqueabandonaramoEnsinoMdioporescola2023_4',
+            layerName: 'layer_TotaldeAlunosqueabandonaramoEnsinoMdioporescola2023_4',
+            pane: 'pane_TotaldeAlunosqueabandonaramoEnsinoMdioporescola2023_4',
+            onEachFeature: pop_TotaldeAlunosqueabandonaramoEnsinoMdioporescola2023_4,
             pointToLayer: function (feature, latlng) {
                 var context = {
                     feature: feature,
                     variables: {}
                 };
-                return L.circleMarker(latlng, style_abandonos_por_escola_3_0(feature));
+                return L.circleMarker(latlng, style_TotaldeAlunosqueabandonaramoEnsinoMdioporescola2023_4_0(feature));
             },
         });
-        bounds_group.addLayer(layer_abandonos_por_escola_3);
-        map.addLayer(layer_abandonos_por_escola_3);
-        function pop_DIVISA_DE_BAIRROS_4(feature, layer) {
+        bounds_group.addLayer(layer_TotaldeAlunosqueabandonaramoEnsinoMdioporescola2023_4);
+        map.addLayer(layer_TotaldeAlunosqueabandonaramoEnsinoMdioporescola2023_4);
+        function pop_DivisadeBairrosdeCuritibaIPPUC_5(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -836,9 +834,9 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_DIVISA_DE_BAIRROS_4_0() {
+        function style_DivisadeBairrosdeCuritibaIPPUC_5_0() {
             return {
-                pane: 'pane_DIVISA_DE_BAIRROS_4',
+                pane: 'pane_DivisadeBairrosdeCuritibaIPPUC_5',
                 opacity: 1,
                 color: 'rgba(163,163,163,1.0)',
                 dashArray: '',
@@ -849,21 +847,21 @@
                 interactive: true,
             }
         }
-        map.createPane('pane_DIVISA_DE_BAIRROS_4');
-        map.getPane('pane_DIVISA_DE_BAIRROS_4').style.zIndex = 404;
-        map.getPane('pane_DIVISA_DE_BAIRROS_4').style['mix-blend-mode'] = 'normal';
-        var layer_DIVISA_DE_BAIRROS_4 = new L.geoJson(json_DIVISA_DE_BAIRROS_4, {
+        map.createPane('pane_DivisadeBairrosdeCuritibaIPPUC_5');
+        map.getPane('pane_DivisadeBairrosdeCuritibaIPPUC_5').style.zIndex = 405;
+        map.getPane('pane_DivisadeBairrosdeCuritibaIPPUC_5').style['mix-blend-mode'] = 'normal';
+        var layer_DivisadeBairrosdeCuritibaIPPUC_5 = new L.geoJson(json_DivisadeBairrosdeCuritibaIPPUC_5, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_DIVISA_DE_BAIRROS_4',
-            layerName: 'layer_DIVISA_DE_BAIRROS_4',
-            pane: 'pane_DIVISA_DE_BAIRROS_4',
-            onEachFeature: pop_DIVISA_DE_BAIRROS_4,
-            style: style_DIVISA_DE_BAIRROS_4_0,
+            dataVar: 'json_DivisadeBairrosdeCuritibaIPPUC_5',
+            layerName: 'layer_DivisadeBairrosdeCuritibaIPPUC_5',
+            pane: 'pane_DivisadeBairrosdeCuritibaIPPUC_5',
+            onEachFeature: pop_DivisadeBairrosdeCuritibaIPPUC_5,
+            style: style_DivisadeBairrosdeCuritibaIPPUC_5_0,
         });
-        bounds_group.addLayer(layer_DIVISA_DE_BAIRROS_4);
-        map.addLayer(layer_DIVISA_DE_BAIRROS_4);
-        function pop_DIVISA_DE_REGIONAIS_5(feature, layer) {
+        bounds_group.addLayer(layer_DivisadeBairrosdeCuritibaIPPUC_5);
+        map.addLayer(layer_DivisadeBairrosdeCuritibaIPPUC_5);
+        function pop_DivisadeRegionaisdeCuritibaIPPUC_6(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -903,9 +901,9 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_DIVISA_DE_REGIONAIS_5_0() {
+        function style_DivisadeRegionaisdeCuritibaIPPUC_6_0() {
             return {
-                pane: 'pane_DIVISA_DE_REGIONAIS_5',
+                pane: 'pane_DivisadeRegionaisdeCuritibaIPPUC_6',
                 opacity: 1,
                 color: 'rgba(95,95,95,1.0)',
                 dashArray: '',
@@ -916,30 +914,31 @@
                 interactive: true,
             }
         }
-        map.createPane('pane_DIVISA_DE_REGIONAIS_5');
-        map.getPane('pane_DIVISA_DE_REGIONAIS_5').style.zIndex = 405;
-        map.getPane('pane_DIVISA_DE_REGIONAIS_5').style['mix-blend-mode'] = 'normal';
-        var layer_DIVISA_DE_REGIONAIS_5 = new L.geoJson(json_DIVISA_DE_REGIONAIS_5, {
+        map.createPane('pane_DivisadeRegionaisdeCuritibaIPPUC_6');
+        map.getPane('pane_DivisadeRegionaisdeCuritibaIPPUC_6').style.zIndex = 406;
+        map.getPane('pane_DivisadeRegionaisdeCuritibaIPPUC_6').style['mix-blend-mode'] = 'normal';
+        var layer_DivisadeRegionaisdeCuritibaIPPUC_6 = new L.geoJson(json_DivisadeRegionaisdeCuritibaIPPUC_6, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_DIVISA_DE_REGIONAIS_5',
-            layerName: 'layer_DIVISA_DE_REGIONAIS_5',
-            pane: 'pane_DIVISA_DE_REGIONAIS_5',
-            onEachFeature: pop_DIVISA_DE_REGIONAIS_5,
-            style: style_DIVISA_DE_REGIONAIS_5_0,
+            dataVar: 'json_DivisadeRegionaisdeCuritibaIPPUC_6',
+            layerName: 'layer_DivisadeRegionaisdeCuritibaIPPUC_6',
+            pane: 'pane_DivisadeRegionaisdeCuritibaIPPUC_6',
+            onEachFeature: pop_DivisadeRegionaisdeCuritibaIPPUC_6,
+            style: style_DivisadeRegionaisdeCuritibaIPPUC_6_0,
         });
-        bounds_group.addLayer(layer_DIVISA_DE_REGIONAIS_5);
-        map.addLayer(layer_DIVISA_DE_REGIONAIS_5);
+        bounds_group.addLayer(layer_DivisadeRegionaisdeCuritibaIPPUC_6);
+        map.addLayer(layer_DivisadeRegionaisdeCuritibaIPPUC_6);
         var overlaysTree = [
-            {label: '<img src="legend/DIVISA_DE_REGIONAIS_5.png" /> DIVISA_DE_REGIONAIS', layer: layer_DIVISA_DE_REGIONAIS_5},
-            {label: '<img src="legend/DIVISA_DE_BAIRROS_4.png" /> DIVISA_DE_BAIRROS', layer: layer_DIVISA_DE_BAIRROS_4},
-        {label: '<b>group1</b>',  selectAllCheckbox: true, children: [
-            {label: 'abandonos_por_escola<br /><table><tr><td style="text-align: center;"><img src="legend/abandonos_por_escola_3_000.png" /></td><td>0 - 0</td></tr><tr><td style="text-align: center;"><img src="legend/abandonos_por_escola_3_021.png" /></td><td>0 - 2</td></tr><tr><td style="text-align: center;"><img src="legend/abandonos_por_escola_3_262.png" /></td><td>2 - 6</td></tr><tr><td style="text-align: center;"><img src="legend/abandonos_por_escola_3_6133.png" /></td><td>6 - 13</td></tr><tr><td style="text-align: center;"><img src="legend/abandonos_por_escola_3_13214.png" /></td><td>13 - 21</td></tr></table>', layer: layer_abandonos_por_escola_3},
-            {label: 'abandono_escolar_ensino_medio<br /><table><tr><td style="text-align: center;"><img src="legend/abandono_escolar_ensino_medio_2_Semescolas0.png" /></td><td>Sem escolas</td></tr><tr><td style="text-align: center;"><img src="legend/abandono_escolar_ensino_medio_2_00141.png" /></td><td>0 - 0,14</td></tr><tr><td style="text-align: center;"><img src="legend/abandono_escolar_ensino_medio_2_0140592.png" /></td><td>0,14 - 0,59</td></tr><tr><td style="text-align: center;"><img src="legend/abandono_escolar_ensino_medio_2_059143.png" /></td><td>0,59 - 1,4</td></tr><tr><td style="text-align: center;"><img src="legend/abandono_escolar_ensino_medio_2_14294.png" /></td><td>1,4 - 2,9</td></tr><tr><td style="text-align: center;"><img src="legend/abandono_escolar_ensino_medio_2_29525.png" /></td><td>2,9 - 5,2</td></tr></table>', layer: layer_abandono_escolar_ensino_medio_2},]},
-        {label: '<b>group2</b>',  selectAllCheckbox: true, children: [
-            {label: 'indices_socioeconomicos_alunos<br /><table><tr><td style="text-align: center;"><img src="legend/indices_socioeconomicos_alunos_1_Semescolas0.png" /></td><td>Sem escolas</td></tr><tr><td style="text-align: center;"><img src="legend/indices_socioeconomicos_alunos_1_001.png" /></td><td>0 - 0</td></tr><tr><td style="text-align: center;"><img src="legend/indices_socioeconomicos_alunos_1_05162.png" /></td><td>0 - 5,16</td></tr><tr><td style="text-align: center;"><img src="legend/indices_socioeconomicos_alunos_1_5165483.png" /></td><td>5,16 - 5,48</td></tr><tr><td style="text-align: center;"><img src="legend/indices_socioeconomicos_alunos_1_5485754.png" /></td><td>5,48 - 5,75</td></tr><tr><td style="text-align: center;"><img src="legend/indices_socioeconomicos_alunos_1_5756185.png" /></td><td>5,75 - 6,18</td></tr></table>', layer: layer_indices_socioeconomicos_alunos_1},]},
-        {label: '<b>group3</b>',  selectAllCheckbox: true, children: [
-            {label: 'mapa_clusters_indice_socioeconomico<br /><table><tr><td style="text-align: center;"><img src="legend/mapa_clusters_indice_socioeconomico_0_naosignificativo0.png" /></td><td>nao_significativo</td></tr><tr><td style="text-align: center;"><img src="legend/mapa_clusters_indice_socioeconomico_0_altoalto1.png" /></td><td>alto_alto</td></tr><tr><td style="text-align: center;"><img src="legend/mapa_clusters_indice_socioeconomico_0_baixobaixo2.png" /></td><td>baixo_baixo</td></tr><tr><td style="text-align: center;"><img src="legend/mapa_clusters_indice_socioeconomico_0_baixoalto3.png" /></td><td>baixo_alto</td></tr><tr><td style="text-align: center;"><img src="legend/mapa_clusters_indice_socioeconomico_0_altobaixo4.png" /></td><td>alto_baixo</td></tr></table>', layer: layer_mapa_clusters_indice_socioeconomico_0},]},]
+            {label: '<img src="legend/DivisadeRegionaisdeCuritibaIPPUC_6.png" /> Divisa de Regionais de Curitiba (IPPUC)', layer: layer_DivisadeRegionaisdeCuritibaIPPUC_6},
+            {label: '<img src="legend/DivisadeBairrosdeCuritibaIPPUC_5.png" /> Divisa de Bairros de Curitiba (IPPUC)', layer: layer_DivisadeBairrosdeCuritibaIPPUC_5},
+        {label: '<b>Taxa de abandono ecolar média por bairro e total de abandono por escola</b>',  selectAllCheckbox: true, children: [
+            {label: 'Total de Alunos que abandonaram o Ensino Médio, por escola (2023)<br /><table><tr><td style="text-align: center;"><img src="legend/TotaldeAlunosqueabandonaramoEnsinoMdioporescola2023_4_000.png" /></td><td>0 - 0</td></tr><tr><td style="text-align: center;"><img src="legend/TotaldeAlunosqueabandonaramoEnsinoMdioporescola2023_4_021.png" /></td><td>0 - 2</td></tr><tr><td style="text-align: center;"><img src="legend/TotaldeAlunosqueabandonaramoEnsinoMdioporescola2023_4_262.png" /></td><td>2 - 6</td></tr><tr><td style="text-align: center;"><img src="legend/TotaldeAlunosqueabandonaramoEnsinoMdioporescola2023_4_6133.png" /></td><td>6 - 13</td></tr><tr><td style="text-align: center;"><img src="legend/TotaldeAlunosqueabandonaramoEnsinoMdioporescola2023_4_13214.png" /></td><td>13 - 21</td></tr></table>', layer: layer_TotaldeAlunosqueabandonaramoEnsinoMdioporescola2023_4},
+            {label: 'Taxa de Abandono no Ensino Médio por bairro, em % (2023)<br /><table><tr><td style="text-align: center;"><img src="legend/TaxadeAbandononoEnsinoMdioporbairroem2023_3_bairrossemescolaspúblicascomofertadeensinomédio0.png" /></td><td>bairros sem escolas públicas com oferta de ensino médio</td></tr><tr><td style="text-align: center;"><img src="legend/TaxadeAbandononoEnsinoMdioporbairroem2023_3_00141.png" /></td><td>0 - 0,14</td></tr><tr><td style="text-align: center;"><img src="legend/TaxadeAbandononoEnsinoMdioporbairroem2023_3_0140592.png" /></td><td>0,14 - 0,59</td></tr><tr><td style="text-align: center;"><img src="legend/TaxadeAbandononoEnsinoMdioporbairroem2023_3_059143.png" /></td><td>0,59 - 1,4</td></tr><tr><td style="text-align: center;"><img src="legend/TaxadeAbandononoEnsinoMdioporbairroem2023_3_14294.png" /></td><td>1,4 - 2,9</td></tr><tr><td style="text-align: center;"><img src="legend/TaxadeAbandononoEnsinoMdioporbairroem2023_3_29525.png" /></td><td>2,9 - 5,2</td></tr></table>', layer: layer_TaxadeAbandononoEnsinoMdioporbairroem2023_3},]},
+        {label: '<b>Índice socioeconômico médio dos alunos por bairro</b>', collapsed: true, selectAllCheckbox: true, children: [
+            {label: 'Índice socioeconômico médio dos alunos ponderado por bairro (2023)<br /><table><tr><td style="text-align: center;"><img src="legend/ndicesocioeconmicomdiodosalunosponderadoporbairro2023_2_bairrossemescolaspúblicascomofertadeensinomédio0.png" /></td><td>bairros sem escolas públicas com oferta de ensino médio</td></tr><tr><td style="text-align: center;"><img src="legend/ndicesocioeconmicomdiodosalunosponderadoporbairro2023_2_05161.png" /></td><td>0 - 5,16</td></tr><tr><td style="text-align: center;"><img src="legend/ndicesocioeconmicomdiodosalunosponderadoporbairro2023_2_5165482.png" /></td><td>5,16 - 5,48</td></tr><tr><td style="text-align: center;"><img src="legend/ndicesocioeconmicomdiodosalunosponderadoporbairro2023_2_5485753.png" /></td><td>5,48 - 5,75</td></tr><tr><td style="text-align: center;"><img src="legend/ndicesocioeconmicomdiodosalunosponderadoporbairro2023_2_5756184.png" /></td><td>5,75 - 6,18</td></tr></table>', layer: layer_ndicesocioeconmicomdiodosalunosponderadoporbairro2023_2},]},
+        {label: '<b>Mapa de clusters dos índices socioeconômicos médios dos alunos por bairro</b>', collapsed: true, selectAllCheckbox: true, children: [
+            {label: 'Mapa de Clusters dos Índices Socioeconômicos médios dos alunos ponderado por bairro (2023)<br /><table><tr><td style="text-align: center;"><img src="legend/MapadeClustersdosndicesSocioeconmicosmdiosdosalunosponderadoporbairro2023_1_nãosignificativo0.png" /></td><td>não significativo</td></tr><tr><td style="text-align: center;"><img src="legend/MapadeClustersdosndicesSocioeconmicosmdiosdosalunosponderadoporbairro2023_1_altoalto1.png" /></td><td>alto alto</td></tr><tr><td style="text-align: center;"><img src="legend/MapadeClustersdosndicesSocioeconmicosmdiosdosalunosponderadoporbairro2023_1_baixobaixo2.png" /></td><td>baixo baixo</td></tr><tr><td style="text-align: center;"><img src="legend/MapadeClustersdosndicesSocioeconmicosmdiosdosalunosponderadoporbairro2023_1_baixoalto3.png" /></td><td>baixo alto</td></tr><tr><td style="text-align: center;"><img src="legend/MapadeClustersdosndicesSocioeconmicosmdiosdosalunosponderadoporbairro2023_1_altobaixo4.png" /></td><td>alto baixo</td></tr></table>', layer: layer_MapadeClustersdosndicesSocioeconmicosmdiosdosalunosponderadoporbairro2023_1},]},
+            {label: "OSM Standard", layer: layer_OSMStandard_0},]
         var lay = L.control.layers.tree(null, overlaysTree,{
             //namedToggle: true,
             //selectorBack: false,
@@ -952,27 +951,27 @@
         lay.addTo(map);
         setBounds();
         var i = 0;
-        layer_DIVISA_DE_REGIONAIS_5.eachLayer(function(layer) {
+        layer_DivisadeRegionaisdeCuritibaIPPUC_6.eachLayer(function(layer) {
             var context = {
                 feature: layer.feature,
                 variables: {}
             };
-            layer.bindTooltip((layer.feature.properties['NOME'] !== null?String('<div style="color: #323232; font-size: 7pt; font-weight: bold; font-family: \'Malgun Gothic\', sans-serif;">' + layer.feature.properties['NOME']).replace(/\\n/g, '<br>') + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_DIVISA_DE_REGIONAIS_5'});
+            layer.bindTooltip((layer.feature.properties['NOME'] !== null?String('<div style="color: #323232; font-size: 7pt; font-weight: bold; font-family: \'Malgun Gothic\', sans-serif;">' + layer.feature.properties['NOME']).replace(/\\n/g, '<br>') + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_DivisadeRegionaisdeCuritibaIPPUC_6'});
             labels.push(layer);
             totalMarkers += 1;
               layer.added = true;
               addLabel(layer, i);
               i++;
         });
-        resetLabels([layer_DIVISA_DE_REGIONAIS_5]);
+        resetLabels([layer_DivisadeRegionaisdeCuritibaIPPUC_6]);
         map.on("zoomend", function(){
-            resetLabels([layer_DIVISA_DE_REGIONAIS_5]);
+            resetLabels([layer_DivisadeRegionaisdeCuritibaIPPUC_6]);
         });
         map.on("layeradd", function(){
-            resetLabels([layer_DIVISA_DE_REGIONAIS_5]);
+            resetLabels([layer_DivisadeRegionaisdeCuritibaIPPUC_6]);
         });
         map.on("layerremove", function(){
-            resetLabels([layer_DIVISA_DE_REGIONAIS_5]);
+            resetLabels([layer_DivisadeRegionaisdeCuritibaIPPUC_6]);
         });
         </script>        
         <script src="./custom_code/custom.js"></script>
