@@ -36,14 +36,15 @@
         <script src="js/labelgun.min.js"></script>
         <script src="js/labels.js"></script>
         <script src="js/leaflet.photon.js"></script>
-        <script src="data/mapa_clusters_taxas_de_evasao_ensino_fundamental_0.js"></script>
-        <script src="data/mapa_clusters_taxas_de_evasao_ensino_medio_1.js"></script>
-        <script src="data/mapa_bicloropletico_taxas_evasao_ensinos_fundamental_medio_2.js"></script>
-        <script src="data/PR_Mesorregioes_2022_3.js"></script>
+        <script src="data/MapadeClustersdasTaxasdeEvasonoEnsinoMdiopormunicpio_1.js"></script>
+        <script src="data/MapadeClustersdasTaxasdeEvasonoEnsinoFundamentalpormunicpio_2.js"></script>
+        <script src="data/TaxasdeEvasonoEnsinoMdiopormunicpioINEP2021_3.js"></script>
+        <script src="data/TaxasdeEvasonoEnsinoFundamentalpormunicpioINEP2021_4.js"></script>
+        <script src="data/MesorregiesdoParan_5.js"></script>
         <script>
         var map = L.map('map', {
             zoomControl:false, maxZoom:28, minZoom:1
-        }).fitBounds([[-27.329236313276567,-54.825320366182524],[-21.99460867826525,-47.89881068063252]]);
+        }).fitBounds([[-27.391431383893398,-56.04779089139999],[-21.270061775210245,-46.870934754964786]]);
         var hash = new L.Hash(map);
         map.attributionControl.setPrefix('<a href="https://github.com/qgis2web/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
         var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
@@ -125,155 +126,20 @@
         var bounds_group = new L.featureGroup([]);
         function setBounds() {
         }
-        function pop_mapa_clusters_taxas_de_evasao_ensino_fundamental_0(feature, layer) {
-            var popupContent = '<table>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['CD_MUN'] !== null ? autolinker.link(String(feature.properties['CD_MUN']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['NM_MUN'] !== null ? autolinker.link(String(feature.properties['NM_MUN']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['SIGLA_UF'] !== null ? autolinker.link(String(feature.properties['SIGLA_UF']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['AREA_KM2'] !== null ? autolinker.link(String(feature.properties['AREA_KM2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['NU_ANO_SAEB'] !== null ? autolinker.link(String(feature.properties['NU_ANO_SAEB']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['MEDIA_INSE'] !== null ? autolinker.link(String(feature.properties['MEDIA_INSE']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['1_CAT3_CATFUN'] !== null ? autolinker.link(String(feature.properties['1_CAT3_CATFUN']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['1_CAT3_CATMED'] !== null ? autolinker.link(String(feature.properties['1_CAT3_CATMED']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['LISA_I_fun'] !== null ? autolinker.link(String(feature.properties['LISA_I_fun']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['LISA_CL_fun'] !== null ? autolinker.link(String(feature.properties['LISA_CL_fun']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['LISA_P_fun'] !== null ? autolinker.link(String(feature.properties['LISA_P_fun']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['LISA_I_med'] !== null ? autolinker.link(String(feature.properties['LISA_I_med']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['LISA_CL_med'] !== null ? autolinker.link(String(feature.properties['LISA_CL_med']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['LISA_P_med'] !== null ? autolinker.link(String(feature.properties['LISA_P_med']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                </table>';
-            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
-			layer.on('popupopen', function(e) {
-				addClassToPopupIfMedia(content, e.popup);
-			});
-			layer.bindPopup(content, { maxHeight: 400 });
-        }
-
-        function style_mapa_clusters_taxas_de_evasao_ensino_fundamental_0_0(feature) {
-            switch(String(feature.properties['LISA_CL_fun'])) {
-                case '0':
-                    return {
-                pane: 'pane_mapa_clusters_taxas_de_evasao_ensino_fundamental_0',
-                opacity: 1,
-                color: 'rgba(92,92,92,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(255,255,255,1.0)',
-                interactive: true,
-            }
-                    break;
-                case '1':
-                    return {
-                pane: 'pane_mapa_clusters_taxas_de_evasao_ensino_fundamental_0',
-                opacity: 1,
-                color: 'rgba(92,92,92,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(255,12,0,1.0)',
-                interactive: true,
-            }
-                    break;
-                case '2':
-                    return {
-                pane: 'pane_mapa_clusters_taxas_de_evasao_ensino_fundamental_0',
-                opacity: 1,
-                color: 'rgba(92,92,92,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(5,0,255,1.0)',
-                interactive: true,
-            }
-                    break;
-                case '3':
-                    return {
-                pane: 'pane_mapa_clusters_taxas_de_evasao_ensino_fundamental_0',
-                opacity: 1,
-                color: 'rgba(92,92,92,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(175,165,255,1.0)',
-                interactive: true,
-            }
-                    break;
-                case '4':
-                    return {
-                pane: 'pane_mapa_clusters_taxas_de_evasao_ensino_fundamental_0',
-                opacity: 1,
-                color: 'rgba(92,92,92,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(239,177,182,1.0)',
-                interactive: true,
-            }
-                    break;
-            }
-        }
-        map.createPane('pane_mapa_clusters_taxas_de_evasao_ensino_fundamental_0');
-        map.getPane('pane_mapa_clusters_taxas_de_evasao_ensino_fundamental_0').style.zIndex = 400;
-        map.getPane('pane_mapa_clusters_taxas_de_evasao_ensino_fundamental_0').style['mix-blend-mode'] = 'normal';
-        var layer_mapa_clusters_taxas_de_evasao_ensino_fundamental_0 = new L.geoJson(json_mapa_clusters_taxas_de_evasao_ensino_fundamental_0, {
-            attribution: '',
-            interactive: true,
-            dataVar: 'json_mapa_clusters_taxas_de_evasao_ensino_fundamental_0',
-            layerName: 'layer_mapa_clusters_taxas_de_evasao_ensino_fundamental_0',
-            pane: 'pane_mapa_clusters_taxas_de_evasao_ensino_fundamental_0',
-            onEachFeature: pop_mapa_clusters_taxas_de_evasao_ensino_fundamental_0,
-            style: style_mapa_clusters_taxas_de_evasao_ensino_fundamental_0_0,
+        map.createPane('pane_OSMStandard_0');
+        map.getPane('pane_OSMStandard_0').style.zIndex = 400;
+        var layer_OSMStandard_0 = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            pane: 'pane_OSMStandard_0',
+            opacity: 1.0,
+            attribution: '<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors, CC-BY-SA</a>',
+            minZoom: 1,
+            maxZoom: 28,
+            minNativeZoom: 0,
+            maxNativeZoom: 19
         });
-        bounds_group.addLayer(layer_mapa_clusters_taxas_de_evasao_ensino_fundamental_0);
-        map.addLayer(layer_mapa_clusters_taxas_de_evasao_ensino_fundamental_0);
-        function pop_mapa_clusters_taxas_de_evasao_ensino_medio_1(feature, layer) {
+        layer_OSMStandard_0;
+        map.addLayer(layer_OSMStandard_0);
+        function pop_MapadeClustersdasTaxasdeEvasonoEnsinoMdiopormunicpio_1(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -328,11 +194,11 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_mapa_clusters_taxas_de_evasao_ensino_medio_1_0(feature) {
+        function style_MapadeClustersdasTaxasdeEvasonoEnsinoMdiopormunicpio_1_0(feature) {
             switch(String(feature.properties['LISA_CL_med'])) {
                 case '0':
                     return {
-                pane: 'pane_mapa_clusters_taxas_de_evasao_ensino_medio_1',
+                pane: 'pane_MapadeClustersdasTaxasdeEvasonoEnsinoMdiopormunicpio_1',
                 opacity: 1,
                 color: 'rgba(92,92,92,1.0)',
                 dashArray: '',
@@ -347,7 +213,7 @@
                     break;
                 case '1':
                     return {
-                pane: 'pane_mapa_clusters_taxas_de_evasao_ensino_medio_1',
+                pane: 'pane_MapadeClustersdasTaxasdeEvasonoEnsinoMdiopormunicpio_1',
                 opacity: 1,
                 color: 'rgba(92,92,92,1.0)',
                 dashArray: '',
@@ -362,7 +228,7 @@
                     break;
                 case '2':
                     return {
-                pane: 'pane_mapa_clusters_taxas_de_evasao_ensino_medio_1',
+                pane: 'pane_MapadeClustersdasTaxasdeEvasonoEnsinoMdiopormunicpio_1',
                 opacity: 1,
                 color: 'rgba(92,92,92,1.0)',
                 dashArray: '',
@@ -377,7 +243,7 @@
                     break;
                 case '3':
                     return {
-                pane: 'pane_mapa_clusters_taxas_de_evasao_ensino_medio_1',
+                pane: 'pane_MapadeClustersdasTaxasdeEvasonoEnsinoMdiopormunicpio_1',
                 opacity: 1,
                 color: 'rgba(92,92,92,1.0)',
                 dashArray: '',
@@ -392,7 +258,7 @@
                     break;
                 case '4':
                     return {
-                pane: 'pane_mapa_clusters_taxas_de_evasao_ensino_medio_1',
+                pane: 'pane_MapadeClustersdasTaxasdeEvasonoEnsinoMdiopormunicpio_1',
                 opacity: 1,
                 color: 'rgba(92,92,92,1.0)',
                 dashArray: '',
@@ -407,21 +273,21 @@
                     break;
             }
         }
-        map.createPane('pane_mapa_clusters_taxas_de_evasao_ensino_medio_1');
-        map.getPane('pane_mapa_clusters_taxas_de_evasao_ensino_medio_1').style.zIndex = 401;
-        map.getPane('pane_mapa_clusters_taxas_de_evasao_ensino_medio_1').style['mix-blend-mode'] = 'normal';
-        var layer_mapa_clusters_taxas_de_evasao_ensino_medio_1 = new L.geoJson(json_mapa_clusters_taxas_de_evasao_ensino_medio_1, {
+        map.createPane('pane_MapadeClustersdasTaxasdeEvasonoEnsinoMdiopormunicpio_1');
+        map.getPane('pane_MapadeClustersdasTaxasdeEvasonoEnsinoMdiopormunicpio_1').style.zIndex = 401;
+        map.getPane('pane_MapadeClustersdasTaxasdeEvasonoEnsinoMdiopormunicpio_1').style['mix-blend-mode'] = 'normal';
+        var layer_MapadeClustersdasTaxasdeEvasonoEnsinoMdiopormunicpio_1 = new L.geoJson(json_MapadeClustersdasTaxasdeEvasonoEnsinoMdiopormunicpio_1, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_mapa_clusters_taxas_de_evasao_ensino_medio_1',
-            layerName: 'layer_mapa_clusters_taxas_de_evasao_ensino_medio_1',
-            pane: 'pane_mapa_clusters_taxas_de_evasao_ensino_medio_1',
-            onEachFeature: pop_mapa_clusters_taxas_de_evasao_ensino_medio_1,
-            style: style_mapa_clusters_taxas_de_evasao_ensino_medio_1_0,
+            dataVar: 'json_MapadeClustersdasTaxasdeEvasonoEnsinoMdiopormunicpio_1',
+            layerName: 'layer_MapadeClustersdasTaxasdeEvasonoEnsinoMdiopormunicpio_1',
+            pane: 'pane_MapadeClustersdasTaxasdeEvasonoEnsinoMdiopormunicpio_1',
+            onEachFeature: pop_MapadeClustersdasTaxasdeEvasonoEnsinoMdiopormunicpio_1,
+            style: style_MapadeClustersdasTaxasdeEvasonoEnsinoMdiopormunicpio_1_0,
         });
-        bounds_group.addLayer(layer_mapa_clusters_taxas_de_evasao_ensino_medio_1);
-        map.addLayer(layer_mapa_clusters_taxas_de_evasao_ensino_medio_1);
-        function pop_mapa_bicloropletico_taxas_evasao_ensinos_fundamental_medio_2(feature, layer) {
+        bounds_group.addLayer(layer_MapadeClustersdasTaxasdeEvasonoEnsinoMdiopormunicpio_1);
+        map.addLayer(layer_MapadeClustersdasTaxasdeEvasonoEnsinoMdiopormunicpio_1);
+        function pop_MapadeClustersdasTaxasdeEvasonoEnsinoFundamentalpormunicpio_2(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -468,14 +334,153 @@
                     <tr>\
                         <td colspan="2">' + (feature.properties['LISA_P_med'] !== null ? autolinker.link(String(feature.properties['LISA_P_med']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_MapadeClustersdasTaxasdeEvasonoEnsinoFundamentalpormunicpio_2_0(feature) {
+            switch(String(feature.properties['LISA_CL_fun'])) {
+                case '0':
+                    return {
+                pane: 'pane_MapadeClustersdasTaxasdeEvasonoEnsinoFundamentalpormunicpio_2',
+                opacity: 1,
+                color: 'rgba(92,92,92,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(255,255,255,1.0)',
+                interactive: true,
+            }
+                    break;
+                case '1':
+                    return {
+                pane: 'pane_MapadeClustersdasTaxasdeEvasonoEnsinoFundamentalpormunicpio_2',
+                opacity: 1,
+                color: 'rgba(92,92,92,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(255,12,0,1.0)',
+                interactive: true,
+            }
+                    break;
+                case '2':
+                    return {
+                pane: 'pane_MapadeClustersdasTaxasdeEvasonoEnsinoFundamentalpormunicpio_2',
+                opacity: 1,
+                color: 'rgba(92,92,92,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(5,0,255,1.0)',
+                interactive: true,
+            }
+                    break;
+                case '3':
+                    return {
+                pane: 'pane_MapadeClustersdasTaxasdeEvasonoEnsinoFundamentalpormunicpio_2',
+                opacity: 1,
+                color: 'rgba(92,92,92,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(175,165,255,1.0)',
+                interactive: true,
+            }
+                    break;
+                case '4':
+                    return {
+                pane: 'pane_MapadeClustersdasTaxasdeEvasonoEnsinoFundamentalpormunicpio_2',
+                opacity: 1,
+                color: 'rgba(92,92,92,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(239,177,182,1.0)',
+                interactive: true,
+            }
+                    break;
+            }
+        }
+        map.createPane('pane_MapadeClustersdasTaxasdeEvasonoEnsinoFundamentalpormunicpio_2');
+        map.getPane('pane_MapadeClustersdasTaxasdeEvasonoEnsinoFundamentalpormunicpio_2').style.zIndex = 402;
+        map.getPane('pane_MapadeClustersdasTaxasdeEvasonoEnsinoFundamentalpormunicpio_2').style['mix-blend-mode'] = 'normal';
+        var layer_MapadeClustersdasTaxasdeEvasonoEnsinoFundamentalpormunicpio_2 = new L.geoJson(json_MapadeClustersdasTaxasdeEvasonoEnsinoFundamentalpormunicpio_2, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_MapadeClustersdasTaxasdeEvasonoEnsinoFundamentalpormunicpio_2',
+            layerName: 'layer_MapadeClustersdasTaxasdeEvasonoEnsinoFundamentalpormunicpio_2',
+            pane: 'pane_MapadeClustersdasTaxasdeEvasonoEnsinoFundamentalpormunicpio_2',
+            onEachFeature: pop_MapadeClustersdasTaxasdeEvasonoEnsinoFundamentalpormunicpio_2,
+            style: style_MapadeClustersdasTaxasdeEvasonoEnsinoFundamentalpormunicpio_2_0,
+        });
+        bounds_group.addLayer(layer_MapadeClustersdasTaxasdeEvasonoEnsinoFundamentalpormunicpio_2);
+        map.addLayer(layer_MapadeClustersdasTaxasdeEvasonoEnsinoFundamentalpormunicpio_2);
+        function pop_TaxasdeEvasonoEnsinoMdiopormunicpioINEP2021_3(feature, layer) {
+            var popupContent = '<table>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['Var1_Class'] !== null ? autolinker.link(String(feature.properties['Var1_Class']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['Var2_Class'] !== null ? autolinker.link(String(feature.properties['Var2_Class']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <td colspan="2">' + (feature.properties['CD_MUN'] !== null ? autolinker.link(String(feature.properties['CD_MUN']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['Bi_Class'] !== null ? autolinker.link(String(feature.properties['Bi_Class']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <td colspan="2">' + (feature.properties['NM_MUN'] !== null ? autolinker.link(String(feature.properties['NM_MUN']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['SIGLA_UF'] !== null ? autolinker.link(String(feature.properties['SIGLA_UF']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['AREA_KM2'] !== null ? autolinker.link(String(feature.properties['AREA_KM2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['NU_ANO_SAEB'] !== null ? autolinker.link(String(feature.properties['NU_ANO_SAEB']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['MEDIA_INSE'] !== null ? autolinker.link(String(feature.properties['MEDIA_INSE']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['1_CAT3_CATFUN'] !== null ? autolinker.link(String(feature.properties['1_CAT3_CATFUN']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['1_CAT3_CATMED'] !== null ? autolinker.link(String(feature.properties['1_CAT3_CATMED']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LISA_I_fun'] !== null ? autolinker.link(String(feature.properties['LISA_I_fun']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LISA_CL_fun'] !== null ? autolinker.link(String(feature.properties['LISA_CL_fun']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LISA_P_fun'] !== null ? autolinker.link(String(feature.properties['LISA_P_fun']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LISA_I_med'] !== null ? autolinker.link(String(feature.properties['LISA_I_med']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LISA_CL_med'] !== null ? autolinker.link(String(feature.properties['LISA_CL_med']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LISA_P_med'] !== null ? autolinker.link(String(feature.properties['LISA_P_med']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                 </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
@@ -485,160 +490,244 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_mapa_bicloropletico_taxas_evasao_ensinos_fundamental_medio_2_0(feature) {
-            switch(String(feature.properties['Bi_Class'])) {
-                case 'A1':
-                    return {
-                pane: 'pane_mapa_bicloropletico_taxas_evasao_ensinos_fundamental_medio_2',
+        function style_TaxasdeEvasonoEnsinoMdiopormunicpioINEP2021_3_0(feature) {
+            if (feature.properties['1_CAT3_CATMED'] >= 0.000000 && feature.properties['1_CAT3_CATMED'] <= 4.100000 ) {
+                return {
+                pane: 'pane_TaxasdeEvasonoEnsinoMdiopormunicpioINEP2021_3',
                 opacity: 1,
-                color: 'rgba(128,128,128,1.0)',
+                color: 'rgba(35,35,35,1.0)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(202,190,208,1.0)',
+                fillColor: 'rgba(252,251,253,1.0)',
                 interactive: true,
             }
-                    break;
-                case 'A2':
-                    return {
-                pane: 'pane_mapa_bicloropletico_taxas_evasao_ensinos_fundamental_medio_2',
+            }
+            if (feature.properties['1_CAT3_CATMED'] >= 4.100000 && feature.properties['1_CAT3_CATMED'] <= 6.400000 ) {
+                return {
+                pane: 'pane_TaxasdeEvasonoEnsinoMdiopormunicpioINEP2021_3',
                 opacity: 1,
-                color: 'rgba(128,128,128,1.0)',
+                color: 'rgba(35,35,35,1.0)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(137,161,200,1.0)',
+                fillColor: 'rgba(220,219,236,1.0)',
                 interactive: true,
             }
-                    break;
-                case 'A3':
-                    return {
-                pane: 'pane_mapa_bicloropletico_taxas_evasao_ensinos_fundamental_medio_2',
+            }
+            if (feature.properties['1_CAT3_CATMED'] >= 6.400000 && feature.properties['1_CAT3_CATMED'] <= 9.200000 ) {
+                return {
+                pane: 'pane_TaxasdeEvasonoEnsinoMdiopormunicpioINEP2021_3',
                 opacity: 1,
-                color: 'rgba(128,128,128,1.0)',
+                color: 'rgba(35,35,35,1.0)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(72,133,193,1.0)',
+                fillColor: 'rgba(163,159,203,1.0)',
                 interactive: true,
             }
-                    break;
-                case 'B1':
-                    return {
-                pane: 'pane_mapa_bicloropletico_taxas_evasao_ensinos_fundamental_medio_2',
+            }
+            if (feature.properties['1_CAT3_CATMED'] >= 9.200000 && feature.properties['1_CAT3_CATMED'] <= 13.700000 ) {
+                return {
+                pane: 'pane_TaxasdeEvasonoEnsinoMdiopormunicpioINEP2021_3',
                 opacity: 1,
-                color: 'rgba(128,128,128,1.0)',
+                color: 'rgba(35,35,35,1.0)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(188,124,143,1.0)',
+                fillColor: 'rgba(106,81,163,1.0)',
                 interactive: true,
             }
-                    break;
-                case 'B2':
-                    return {
-                pane: 'pane_mapa_bicloropletico_taxas_evasao_ensinos_fundamental_medio_2',
+            }
+            if (feature.properties['1_CAT3_CATMED'] >= 13.700000 && feature.properties['1_CAT3_CATMED'] <= 23.200000 ) {
+                return {
+                pane: 'pane_TaxasdeEvasonoEnsinoMdiopormunicpioINEP2021_3',
                 opacity: 1,
-                color: 'rgba(128,128,128,1.0)',
+                color: 'rgba(35,35,35,1.0)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(128,106,138,1.0)',
+                fillColor: 'rgba(63,0,125,1.0)',
                 interactive: true,
             }
-                    break;
-                case 'B3':
-                    return {
-                pane: 'pane_mapa_bicloropletico_taxas_evasao_ensinos_fundamental_medio_2',
-                opacity: 1,
-                color: 'rgba(128,128,128,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(67,87,134,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'C1':
-                    return {
-                pane: 'pane_mapa_bicloropletico_taxas_evasao_ensinos_fundamental_medio_2',
-                opacity: 1,
-                color: 'rgba(128,128,128,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(174,58,78,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'C2':
-                    return {
-                pane: 'pane_mapa_bicloropletico_taxas_evasao_ensinos_fundamental_medio_2',
-                opacity: 1,
-                color: 'rgba(128,128,128,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(119,50,76,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'C3':
-                    return {
-                pane: 'pane_mapa_bicloropletico_taxas_evasao_ensinos_fundamental_medio_2',
-                opacity: 1,
-                color: 'rgba(128,128,128,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(63,41,73,1.0)',
-                interactive: true,
-            }
-                    break;
             }
         }
-        map.createPane('pane_mapa_bicloropletico_taxas_evasao_ensinos_fundamental_medio_2');
-        map.getPane('pane_mapa_bicloropletico_taxas_evasao_ensinos_fundamental_medio_2').style.zIndex = 402;
-        map.getPane('pane_mapa_bicloropletico_taxas_evasao_ensinos_fundamental_medio_2').style['mix-blend-mode'] = 'normal';
-        var layer_mapa_bicloropletico_taxas_evasao_ensinos_fundamental_medio_2 = new L.geoJson(json_mapa_bicloropletico_taxas_evasao_ensinos_fundamental_medio_2, {
+        map.createPane('pane_TaxasdeEvasonoEnsinoMdiopormunicpioINEP2021_3');
+        map.getPane('pane_TaxasdeEvasonoEnsinoMdiopormunicpioINEP2021_3').style.zIndex = 403;
+        map.getPane('pane_TaxasdeEvasonoEnsinoMdiopormunicpioINEP2021_3').style['mix-blend-mode'] = 'normal';
+        var layer_TaxasdeEvasonoEnsinoMdiopormunicpioINEP2021_3 = new L.geoJson(json_TaxasdeEvasonoEnsinoMdiopormunicpioINEP2021_3, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_mapa_bicloropletico_taxas_evasao_ensinos_fundamental_medio_2',
-            layerName: 'layer_mapa_bicloropletico_taxas_evasao_ensinos_fundamental_medio_2',
-            pane: 'pane_mapa_bicloropletico_taxas_evasao_ensinos_fundamental_medio_2',
-            onEachFeature: pop_mapa_bicloropletico_taxas_evasao_ensinos_fundamental_medio_2,
-            style: style_mapa_bicloropletico_taxas_evasao_ensinos_fundamental_medio_2_0,
+            dataVar: 'json_TaxasdeEvasonoEnsinoMdiopormunicpioINEP2021_3',
+            layerName: 'layer_TaxasdeEvasonoEnsinoMdiopormunicpioINEP2021_3',
+            pane: 'pane_TaxasdeEvasonoEnsinoMdiopormunicpioINEP2021_3',
+            onEachFeature: pop_TaxasdeEvasonoEnsinoMdiopormunicpioINEP2021_3,
+            style: style_TaxasdeEvasonoEnsinoMdiopormunicpioINEP2021_3_0,
         });
-        bounds_group.addLayer(layer_mapa_bicloropletico_taxas_evasao_ensinos_fundamental_medio_2);
-        map.addLayer(layer_mapa_bicloropletico_taxas_evasao_ensinos_fundamental_medio_2);
-        function pop_PR_Mesorregioes_2022_3(feature, layer) {
+        bounds_group.addLayer(layer_TaxasdeEvasonoEnsinoMdiopormunicpioINEP2021_3);
+        map.addLayer(layer_TaxasdeEvasonoEnsinoMdiopormunicpioINEP2021_3);
+        function pop_TaxasdeEvasonoEnsinoFundamentalpormunicpioINEP2021_4(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['CD_MUN'] !== null ? autolinker.link(String(feature.properties['CD_MUN']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['NM_MUN'] !== null ? autolinker.link(String(feature.properties['NM_MUN']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['SIGLA_UF'] !== null ? autolinker.link(String(feature.properties['SIGLA_UF']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['AREA_KM2'] !== null ? autolinker.link(String(feature.properties['AREA_KM2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['NU_ANO_SAEB'] !== null ? autolinker.link(String(feature.properties['NU_ANO_SAEB']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['MEDIA_INSE'] !== null ? autolinker.link(String(feature.properties['MEDIA_INSE']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['1_CAT3_CATFUN'] !== null ? autolinker.link(String(feature.properties['1_CAT3_CATFUN']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['1_CAT3_CATMED'] !== null ? autolinker.link(String(feature.properties['1_CAT3_CATMED']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LISA_I_fun'] !== null ? autolinker.link(String(feature.properties['LISA_I_fun']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LISA_CL_fun'] !== null ? autolinker.link(String(feature.properties['LISA_CL_fun']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LISA_P_fun'] !== null ? autolinker.link(String(feature.properties['LISA_P_fun']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LISA_I_med'] !== null ? autolinker.link(String(feature.properties['LISA_I_med']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LISA_CL_med'] !== null ? autolinker.link(String(feature.properties['LISA_CL_med']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LISA_P_med'] !== null ? autolinker.link(String(feature.properties['LISA_P_med']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_TaxasdeEvasonoEnsinoFundamentalpormunicpioINEP2021_4_0(feature) {
+            if (feature.properties['1_CAT3_CATFUN'] >= 0.000000 && feature.properties['1_CAT3_CATFUN'] <= 0.900000 ) {
+                return {
+                pane: 'pane_TaxasdeEvasonoEnsinoFundamentalpormunicpioINEP2021_4',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(255,255,255,1.0)',
+                interactive: true,
+            }
+            }
+            if (feature.properties['1_CAT3_CATFUN'] >= 0.900000 && feature.properties['1_CAT3_CATFUN'] <= 1.500000 ) {
+                return {
+                pane: 'pane_TaxasdeEvasonoEnsinoFundamentalpormunicpioINEP2021_4',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(254,217,142,1.0)',
+                interactive: true,
+            }
+            }
+            if (feature.properties['1_CAT3_CATFUN'] >= 1.500000 && feature.properties['1_CAT3_CATFUN'] <= 2.400000 ) {
+                return {
+                pane: 'pane_TaxasdeEvasonoEnsinoFundamentalpormunicpioINEP2021_4',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(254,153,41,1.0)',
+                interactive: true,
+            }
+            }
+            if (feature.properties['1_CAT3_CATFUN'] >= 2.400000 && feature.properties['1_CAT3_CATFUN'] <= 4.300000 ) {
+                return {
+                pane: 'pane_TaxasdeEvasonoEnsinoFundamentalpormunicpioINEP2021_4',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(217,95,14,1.0)',
+                interactive: true,
+            }
+            }
+            if (feature.properties['1_CAT3_CATFUN'] >= 4.300000 && feature.properties['1_CAT3_CATFUN'] <= 8.200000 ) {
+                return {
+                pane: 'pane_TaxasdeEvasonoEnsinoFundamentalpormunicpioINEP2021_4',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(153,52,4,1.0)',
+                interactive: true,
+            }
+            }
+        }
+        map.createPane('pane_TaxasdeEvasonoEnsinoFundamentalpormunicpioINEP2021_4');
+        map.getPane('pane_TaxasdeEvasonoEnsinoFundamentalpormunicpioINEP2021_4').style.zIndex = 404;
+        map.getPane('pane_TaxasdeEvasonoEnsinoFundamentalpormunicpioINEP2021_4').style['mix-blend-mode'] = 'normal';
+        var layer_TaxasdeEvasonoEnsinoFundamentalpormunicpioINEP2021_4 = new L.geoJson(json_TaxasdeEvasonoEnsinoFundamentalpormunicpioINEP2021_4, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_TaxasdeEvasonoEnsinoFundamentalpormunicpioINEP2021_4',
+            layerName: 'layer_TaxasdeEvasonoEnsinoFundamentalpormunicpioINEP2021_4',
+            pane: 'pane_TaxasdeEvasonoEnsinoFundamentalpormunicpioINEP2021_4',
+            onEachFeature: pop_TaxasdeEvasonoEnsinoFundamentalpormunicpioINEP2021_4,
+            style: style_TaxasdeEvasonoEnsinoFundamentalpormunicpioINEP2021_4_0,
+        });
+        bounds_group.addLayer(layer_TaxasdeEvasonoEnsinoFundamentalpormunicpioINEP2021_4);
+        map.addLayer(layer_TaxasdeEvasonoEnsinoFundamentalpormunicpioINEP2021_4);
+        function pop_MesorregiesdoParan_5(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -663,9 +752,9 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_PR_Mesorregioes_2022_3_0() {
+        function style_MesorregiesdoParan_5_0() {
             return {
-                pane: 'pane_PR_Mesorregioes_2022_3',
+                pane: 'pane_MesorregiesdoParan_5',
                 opacity: 1,
                 color: 'rgba(0,0,0,1.0)',
                 dashArray: '',
@@ -676,25 +765,27 @@
                 interactive: true,
             }
         }
-        map.createPane('pane_PR_Mesorregioes_2022_3');
-        map.getPane('pane_PR_Mesorregioes_2022_3').style.zIndex = 403;
-        map.getPane('pane_PR_Mesorregioes_2022_3').style['mix-blend-mode'] = 'normal';
-        var layer_PR_Mesorregioes_2022_3 = new L.geoJson(json_PR_Mesorregioes_2022_3, {
+        map.createPane('pane_MesorregiesdoParan_5');
+        map.getPane('pane_MesorregiesdoParan_5').style.zIndex = 405;
+        map.getPane('pane_MesorregiesdoParan_5').style['mix-blend-mode'] = 'normal';
+        var layer_MesorregiesdoParan_5 = new L.geoJson(json_MesorregiesdoParan_5, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_PR_Mesorregioes_2022_3',
-            layerName: 'layer_PR_Mesorregioes_2022_3',
-            pane: 'pane_PR_Mesorregioes_2022_3',
-            onEachFeature: pop_PR_Mesorregioes_2022_3,
-            style: style_PR_Mesorregioes_2022_3_0,
+            dataVar: 'json_MesorregiesdoParan_5',
+            layerName: 'layer_MesorregiesdoParan_5',
+            pane: 'pane_MesorregiesdoParan_5',
+            onEachFeature: pop_MesorregiesdoParan_5,
+            style: style_MesorregiesdoParan_5_0,
         });
-        bounds_group.addLayer(layer_PR_Mesorregioes_2022_3);
-        map.addLayer(layer_PR_Mesorregioes_2022_3);
+        bounds_group.addLayer(layer_MesorregiesdoParan_5);
+        map.addLayer(layer_MesorregiesdoParan_5);
         var overlaysTree = [
-            {label: '<img src="legend/PR_Mesorregioes_2022_3.png" /> PR_Mesorregioes_2022', layer: layer_PR_Mesorregioes_2022_3},
-            {label: 'mapa_bicloropletico_taxas_evasao_ensinos_fundamental_medio<br /><table><tr><td style="text-align: center;"><img src="legend/mapa_bicloropletico_taxas_evasao_ensinos_fundamental_medio_2_A10.png" /></td><td>A1</td></tr><tr><td style="text-align: center;"><img src="legend/mapa_bicloropletico_taxas_evasao_ensinos_fundamental_medio_2_A21.png" /></td><td>A2</td></tr><tr><td style="text-align: center;"><img src="legend/mapa_bicloropletico_taxas_evasao_ensinos_fundamental_medio_2_A32.png" /></td><td>A3</td></tr><tr><td style="text-align: center;"><img src="legend/mapa_bicloropletico_taxas_evasao_ensinos_fundamental_medio_2_B13.png" /></td><td>B1</td></tr><tr><td style="text-align: center;"><img src="legend/mapa_bicloropletico_taxas_evasao_ensinos_fundamental_medio_2_B24.png" /></td><td>B2</td></tr><tr><td style="text-align: center;"><img src="legend/mapa_bicloropletico_taxas_evasao_ensinos_fundamental_medio_2_B35.png" /></td><td>B3</td></tr><tr><td style="text-align: center;"><img src="legend/mapa_bicloropletico_taxas_evasao_ensinos_fundamental_medio_2_C16.png" /></td><td>C1</td></tr><tr><td style="text-align: center;"><img src="legend/mapa_bicloropletico_taxas_evasao_ensinos_fundamental_medio_2_C27.png" /></td><td>C2</td></tr><tr><td style="text-align: center;"><img src="legend/mapa_bicloropletico_taxas_evasao_ensinos_fundamental_medio_2_C38.png" /></td><td>C3</td></tr></table>', layer: layer_mapa_bicloropletico_taxas_evasao_ensinos_fundamental_medio_2},
-            {label: 'mapa_clusters_taxas_de_evasao_ensino_medio<br /><table><tr><td style="text-align: center;"><img src="legend/mapa_clusters_taxas_de_evasao_ensino_medio_1_naosignificativo0.png" /></td><td>nao_significativo</td></tr><tr><td style="text-align: center;"><img src="legend/mapa_clusters_taxas_de_evasao_ensino_medio_1_altoalto1.png" /></td><td>alto_alto</td></tr><tr><td style="text-align: center;"><img src="legend/mapa_clusters_taxas_de_evasao_ensino_medio_1_baixobaixo2.png" /></td><td>baixo_baixo</td></tr><tr><td style="text-align: center;"><img src="legend/mapa_clusters_taxas_de_evasao_ensino_medio_1_baixoalto3.png" /></td><td>baixo_alto</td></tr><tr><td style="text-align: center;"><img src="legend/mapa_clusters_taxas_de_evasao_ensino_medio_1_altobaixo4.png" /></td><td>alto_baixo</td></tr></table>', layer: layer_mapa_clusters_taxas_de_evasao_ensino_medio_1},
-            {label: 'mapa_clusters_taxas_de_evasao_ensino_fundamental<br /><table><tr><td style="text-align: center;"><img src="legend/mapa_clusters_taxas_de_evasao_ensino_fundamental_0_naosignificativo0.png" /></td><td>nao_significativo</td></tr><tr><td style="text-align: center;"><img src="legend/mapa_clusters_taxas_de_evasao_ensino_fundamental_0_altoalto1.png" /></td><td>alto_alto</td></tr><tr><td style="text-align: center;"><img src="legend/mapa_clusters_taxas_de_evasao_ensino_fundamental_0_baixobaixo2.png" /></td><td>baixo_baixo</td></tr><tr><td style="text-align: center;"><img src="legend/mapa_clusters_taxas_de_evasao_ensino_fundamental_0_baixoalto3.png" /></td><td>baixo_alto</td></tr><tr><td style="text-align: center;"><img src="legend/mapa_clusters_taxas_de_evasao_ensino_fundamental_0_altobaixo4.png" /></td><td>alto_baixo</td></tr></table>', layer: layer_mapa_clusters_taxas_de_evasao_ensino_fundamental_0},]
+            {label: '<img src="legend/MesorregiesdoParan_5.png" /> Mesorregiões do Paraná', layer: layer_MesorregiesdoParan_5},
+            {label: 'Taxas de Evasão no Ensino Fundamental por município (INEP, 2021)<br /><table><tr><td style="text-align: center;"><img src="legend/TaxasdeEvasonoEnsinoFundamentalpormunicpioINEP2021_4_0090.png" /></td><td>0 - 0,9</td></tr><tr><td style="text-align: center;"><img src="legend/TaxasdeEvasonoEnsinoFundamentalpormunicpioINEP2021_4_09151.png" /></td><td>0,9 - 1,5</td></tr><tr><td style="text-align: center;"><img src="legend/TaxasdeEvasonoEnsinoFundamentalpormunicpioINEP2021_4_15242.png" /></td><td>1,5 - 2,4</td></tr><tr><td style="text-align: center;"><img src="legend/TaxasdeEvasonoEnsinoFundamentalpormunicpioINEP2021_4_24433.png" /></td><td>2,4 - 4,3</td></tr><tr><td style="text-align: center;"><img src="legend/TaxasdeEvasonoEnsinoFundamentalpormunicpioINEP2021_4_43824.png" /></td><td>4,3 - 8,2</td></tr></table>', layer: layer_TaxasdeEvasonoEnsinoFundamentalpormunicpioINEP2021_4},
+            {label: 'Taxas de Evasão no Ensino Médio por município (INEP, 2021)<br /><table><tr><td style="text-align: center;"><img src="legend/TaxasdeEvasonoEnsinoMdiopormunicpioINEP2021_3_0410.png" /></td><td>0 - 4,1</td></tr><tr><td style="text-align: center;"><img src="legend/TaxasdeEvasonoEnsinoMdiopormunicpioINEP2021_3_41641.png" /></td><td>4,1 - 6,4</td></tr><tr><td style="text-align: center;"><img src="legend/TaxasdeEvasonoEnsinoMdiopormunicpioINEP2021_3_64922.png" /></td><td>6,4 - 9,2</td></tr><tr><td style="text-align: center;"><img src="legend/TaxasdeEvasonoEnsinoMdiopormunicpioINEP2021_3_921373.png" /></td><td>9,2 - 13,7</td></tr><tr><td style="text-align: center;"><img src="legend/TaxasdeEvasonoEnsinoMdiopormunicpioINEP2021_3_1372324.png" /></td><td>13,7 - 23,2</td></tr></table>', layer: layer_TaxasdeEvasonoEnsinoMdiopormunicpioINEP2021_3},
+            {label: 'Mapa de Clusters das Taxas de Evasão no Ensino Fundamental por município<br /><table><tr><td style="text-align: center;"><img src="legend/MapadeClustersdasTaxasdeEvasonoEnsinoFundamentalpormunicpio_2_nãosignificativo0.png" /></td><td>não significativo</td></tr><tr><td style="text-align: center;"><img src="legend/MapadeClustersdasTaxasdeEvasonoEnsinoFundamentalpormunicpio_2_altoalto1.png" /></td><td>alto alto</td></tr><tr><td style="text-align: center;"><img src="legend/MapadeClustersdasTaxasdeEvasonoEnsinoFundamentalpormunicpio_2_baixobaixo2.png" /></td><td>baixo baixo</td></tr><tr><td style="text-align: center;"><img src="legend/MapadeClustersdasTaxasdeEvasonoEnsinoFundamentalpormunicpio_2_baixoalto3.png" /></td><td>baixo alto</td></tr><tr><td style="text-align: center;"><img src="legend/MapadeClustersdasTaxasdeEvasonoEnsinoFundamentalpormunicpio_2_altobaixo4.png" /></td><td>alto baixo</td></tr></table>', layer: layer_MapadeClustersdasTaxasdeEvasonoEnsinoFundamentalpormunicpio_2},
+            {label: 'Mapa de Clusters das Taxas de Evasão no Ensino Médio por município<br /><table><tr><td style="text-align: center;"><img src="legend/MapadeClustersdasTaxasdeEvasonoEnsinoMdiopormunicpio_1_nãosignificativo0.png" /></td><td>não significativo</td></tr><tr><td style="text-align: center;"><img src="legend/MapadeClustersdasTaxasdeEvasonoEnsinoMdiopormunicpio_1_altoalto1.png" /></td><td>alto alto</td></tr><tr><td style="text-align: center;"><img src="legend/MapadeClustersdasTaxasdeEvasonoEnsinoMdiopormunicpio_1_baixobaixo2.png" /></td><td>baixo baixo</td></tr><tr><td style="text-align: center;"><img src="legend/MapadeClustersdasTaxasdeEvasonoEnsinoMdiopormunicpio_1_baixoalto3.png" /></td><td>baixo alto</td></tr><tr><td style="text-align: center;"><img src="legend/MapadeClustersdasTaxasdeEvasonoEnsinoMdiopormunicpio_1_altobaixo4.png" /></td><td>alto baixo</td></tr></table>', layer: layer_MapadeClustersdasTaxasdeEvasonoEnsinoMdiopormunicpio_1},
+            {label: "OSM Standard", layer: layer_OSMStandard_0},]
         var lay = L.control.layers.tree(null, overlaysTree,{
             //namedToggle: true,
             //selectorBack: false,
@@ -707,27 +798,27 @@
         lay.addTo(map);
         setBounds();
         var i = 0;
-        layer_PR_Mesorregioes_2022_3.eachLayer(function(layer) {
+        layer_MesorregiesdoParan_5.eachLayer(function(layer) {
             var context = {
                 feature: layer.feature,
                 variables: {}
             };
-            layer.bindTooltip((layer.feature.properties['NM_MESO'] !== null?String('<div style="color: #323232; font-size: 8pt; font-weight: bold; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['NM_MESO']).replace(/\\n/g, '<br>') + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_PR_Mesorregioes_2022_3'});
+            layer.bindTooltip((layer.feature.properties['NM_MESO'] !== null?String('<div style="color: #323232; font-size: 7pt; font-weight: bold; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['NM_MESO']).replace(/\\n/g, '<br>') + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_MesorregiesdoParan_5'});
             labels.push(layer);
             totalMarkers += 1;
               layer.added = true;
               addLabel(layer, i);
               i++;
         });
-        resetLabels([layer_PR_Mesorregioes_2022_3]);
+        resetLabels([layer_MesorregiesdoParan_5]);
         map.on("zoomend", function(){
-            resetLabels([layer_PR_Mesorregioes_2022_3]);
+            resetLabels([layer_MesorregiesdoParan_5]);
         });
         map.on("layeradd", function(){
-            resetLabels([layer_PR_Mesorregioes_2022_3]);
+            resetLabels([layer_MesorregiesdoParan_5]);
         });
         map.on("layerremove", function(){
-            resetLabels([layer_PR_Mesorregioes_2022_3]);
+            resetLabels([layer_MesorregiesdoParan_5]);
         });
         </script>        
         <script src="./custom_code/custom.js"></script>

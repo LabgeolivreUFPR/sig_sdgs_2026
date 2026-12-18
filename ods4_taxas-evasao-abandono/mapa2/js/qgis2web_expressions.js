@@ -757,7 +757,7 @@ function fnc_project_color(values, context) {
 
 
 
-function exp_indices_socioeconomicos_alunos_1rule0_eval_expression(context) {
+function exp_ndicesocioeconmicomdiodosalunosponderadoporbairro2023_2rule0_eval_expression(context) {
     // media_pond_inse IS NULL
 
     var feature = context.feature;
@@ -770,20 +770,7 @@ function exp_indices_socioeconomicos_alunos_1rule0_eval_expression(context) {
 }
 
 
-function exp_indices_socioeconomicos_alunos_1rule1_eval_expression(context) {
-    // media_pond_inse <= 0
-
-    var feature = context.feature;
-    
-    if (feature.properties) {
-        return (feature.properties['media_pond_inse']  <= 0.0);
-    } else {
-        return (feature['media_pond_inse']  <= 0.0);
-    }
-}
-
-
-function exp_indices_socioeconomicos_alunos_1rule2_eval_expression(context) {
+function exp_ndicesocioeconmicomdiodosalunosponderadoporbairro2023_2rule1_eval_expression(context) {
     // media_pond_inse > 0 AND media_pond_inse <= 5.16000000000000014
 
     var feature = context.feature;
@@ -796,7 +783,7 @@ function exp_indices_socioeconomicos_alunos_1rule2_eval_expression(context) {
 }
 
 
-function exp_indices_socioeconomicos_alunos_1rule3_eval_expression(context) {
+function exp_ndicesocioeconmicomdiodosalunosponderadoporbairro2023_2rule2_eval_expression(context) {
     // media_pond_inse > 5.16000000000000014 AND media_pond_inse <= 5.4762557077625571
 
     var feature = context.feature;
@@ -809,7 +796,7 @@ function exp_indices_socioeconomicos_alunos_1rule3_eval_expression(context) {
 }
 
 
-function exp_indices_socioeconomicos_alunos_1rule4_eval_expression(context) {
+function exp_ndicesocioeconmicomdiodosalunosponderadoporbairro2023_2rule3_eval_expression(context) {
     // media_pond_inse > 5.4762557077625571 AND media_pond_inse <= 5.75417355371900818
 
     var feature = context.feature;
@@ -822,7 +809,7 @@ function exp_indices_socioeconomicos_alunos_1rule4_eval_expression(context) {
 }
 
 
-function exp_indices_socioeconomicos_alunos_1rule5_eval_expression(context) {
+function exp_ndicesocioeconmicomdiodosalunosponderadoporbairro2023_2rule4_eval_expression(context) {
     // media_pond_inse > 5.75417355371900818
 
     var feature = context.feature;
@@ -835,7 +822,7 @@ function exp_indices_socioeconomicos_alunos_1rule5_eval_expression(context) {
 }
 
 
-function exp_abandono_escolar_ensino_medio_2rule0_eval_expression(context) {
+function exp_TaxadeAbandononoEnsinoMdioporbairroem2023_3rule0_eval_expression(context) {
     // tx_abandono_med IS NULL
 
     var feature = context.feature;
@@ -848,7 +835,7 @@ function exp_abandono_escolar_ensino_medio_2rule0_eval_expression(context) {
 }
 
 
-function exp_abandono_escolar_ensino_medio_2rule1_eval_expression(context) {
+function exp_TaxadeAbandononoEnsinoMdioporbairroem2023_3rule1_eval_expression(context) {
     // tx_abandono_med <= 0.14006479481641471
 
     var feature = context.feature;
@@ -861,7 +848,7 @@ function exp_abandono_escolar_ensino_medio_2rule1_eval_expression(context) {
 }
 
 
-function exp_abandono_escolar_ensino_medio_2rule2_eval_expression(context) {
+function exp_TaxadeAbandononoEnsinoMdioporbairroem2023_3rule2_eval_expression(context) {
     // tx_abandono_med > 0.14006479481641471 AND tx_abandono_med <= 0.59264705882352942
 
     var feature = context.feature;
@@ -874,7 +861,7 @@ function exp_abandono_escolar_ensino_medio_2rule2_eval_expression(context) {
 }
 
 
-function exp_abandono_escolar_ensino_medio_2rule3_eval_expression(context) {
+function exp_TaxadeAbandononoEnsinoMdioporbairroem2023_3rule3_eval_expression(context) {
     // tx_abandono_med > 0.59264705882352942 AND tx_abandono_med <= 1.39619238476953922
 
     var feature = context.feature;
@@ -887,7 +874,7 @@ function exp_abandono_escolar_ensino_medio_2rule3_eval_expression(context) {
 }
 
 
-function exp_abandono_escolar_ensino_medio_2rule4_eval_expression(context) {
+function exp_TaxadeAbandononoEnsinoMdioporbairroem2023_3rule4_eval_expression(context) {
     // tx_abandono_med > 1.39619238476953922 AND tx_abandono_med <= 2.89999999999999991
 
     var feature = context.feature;
@@ -900,7 +887,7 @@ function exp_abandono_escolar_ensino_medio_2rule4_eval_expression(context) {
 }
 
 
-function exp_abandono_escolar_ensino_medio_2rule5_eval_expression(context) {
+function exp_TaxadeAbandononoEnsinoMdioporbairroem2023_3rule5_eval_expression(context) {
     // tx_abandono_med > 2.89999999999999991
 
     var feature = context.feature;

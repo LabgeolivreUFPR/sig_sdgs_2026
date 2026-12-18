@@ -201,30 +201,14 @@
         .leaflet-control-layers-expanded .leaflet-control-layers-toggle {
             display: none;
         }
-        .css_PR_Mesorregioes_2022_3 {
+        .css_MesorregiesdoParan_5 {
             pointer-events: none!important;
-            text-shadow: -2px -2px 0 #fafafa,
-                -2px -1px 0 #fafafa,
-                -2px 0px 0 #fafafa,
-                -2px 1px 0 #fafafa,
-                -2px 2px 0 #fafafa,
-                -1px -2px 0 #fafafa,
-                -1px -1px 0 #fafafa,
-                -1px 0px 0 #fafafa,
-                -1px 1px 0 #fafafa,
-                -1px 2px 0 #fafafa,
-                0px -2px 0 #fafafa,
-                0px -1px 0 #fafafa,
-                0px 1px 0 #fafafa,
-                0px 2px 0 #fafafa,
-                1px -2px 0 #fafafa,
-                1px -1px 0 #fafafa,
-                1px 0px 0 #fafafa,
-                1px 1px 0 #fafafa,
-                1px 2px 0 #fafafa,
-                2px -2px 0 #fafafa,
-                2px -1px 0 #fafafa,
-                2px 0px 0 #fafafa,
-                2px 1px 0 #fafafa,
-                2px 2px 0 #fafafa;
+            text-shadow: -1px -1px 0 #ffffff,
+                -1px 0px 0 #ffffff,
+                -1px 1px 0 #ffffff,
+                0px -1px 0 #ffffff,
+                0px 1px 0 #ffffff,
+                1px -1px 0 #ffffff,
+                1px 0px 0 #ffffff,
+                1px 1px 0 #ffffff;
         }
